@@ -1,5 +1,4 @@
-The data products used by each command are available once they they have been saved by pickle to
-`/bin/default.geodata`.
+The data products used by each command are available once they they have been serialized by [https://docs.python.org/3/library/pickle.html pickle] to `/bin/default.geodata`.
 
 ## `DemographicProfiles`
 
