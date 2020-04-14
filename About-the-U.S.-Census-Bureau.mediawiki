@@ -1,4 +1,4 @@
-At this point in geodata's development, all data the program uses comes from the [U.S. Census Bureau https://www.census.gov/].
+At this point in geodata's development, all data the program uses comes from the [https://www.census.gov/ U.S. Census Bureau].
 
 == Geographies ==
 
@@ -52,7 +52,7 @@ Unfortunately, the Census Bureau has so much data that it cannot include it all 
 
 === More about data file organization ===
 
-geodata currently scans over 200 data files when constructing its database. (That database is then used to create the data products, then it is discarded.) To obtain certain data for a certain geography, we need to know the <code>table_id</code>, then the line number of the table. <code>table_id` and line number combinations (which geodata calls <code>data_identifiers</code>) are specified in <code>database.Database`. From there, geodata uses <code>ACS_5yr_Seq_Table_Number_Lookup.csv</code> to determine the sequence number and and positions (the index of the column inside the data file for that sequence). Each sequence maps to one data file. Each table is wholly contained inside one sequence and data file. geodata uses all this information to determine where to obtain data for a certain <code>data_identifier</code>. More documentation regarding the technical aspects of geodata will be written in the future.
+geodata currently scans over 200 data files when constructing its database. (That database is then used to create the data products, then it is discarded.) To obtain certain data for a certain geography, we need to know the <code>table_id</code>, then the line number of the table. <code>table_id</code> and line number combinations (which geodata calls <code>data_identifiers</code>) are specified in <code>database.Database</code>. From there, geodata uses <code>ACS_5yr_Seq_Table_Number_Lookup.csv</code> to determine the sequence number and and positions (the index of the column inside the data file for that sequence). Each sequence maps to one data file. Each table is wholly contained inside one sequence and data file. geodata uses all this information to determine where to obtain data for a certain <code>data_identifier</code>. More documentation regarding the technical aspects of geodata will be written in the future.
 
 === Regarding geographic identifiers ===
 
