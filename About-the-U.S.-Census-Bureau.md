@@ -23,7 +23,7 @@ level seemed feasable because only a few places in California cross county lines
 Once national data became supported, however, I was forced to switch to summary
 level `160` (State-Places) because many cities in the U.S. cross county lines
 – Dallas, Texas, for examples, has parts of five counties within its city limits
-and therefore maps to five different State-Place-Counties.
+and therefore maps to five different State-Place-Counties. Geo IDs from summary level `155`, however, are still being used to link cities with the counties that contain them.
 
 ## What are ZCTAs?
 
