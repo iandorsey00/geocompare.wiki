@@ -15,7 +15,7 @@ The data products used by each command are available once they they have been sa
 
 *Note: `view` above can be abbreviated as `v`*
 
-For information about `display_label`s, see *Argument types*.
+For information about `display_label`s, see [[Argument types]].
 
 ---
 
@@ -100,7 +100,7 @@ Usage for appearance mode (`geodata view gva`):
 *Note: `view` above can be abbreviated as `v`*
 
 For information about `pop_filter`s, `context`s, and `display_label`s, see
-*Argument types*.
+[[Argument types]].
 
 ---
 
