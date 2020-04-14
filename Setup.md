@@ -9,9 +9,7 @@ The latter is mostly used for search through display labels (place names).
 
 ## Procedure
 
-This program doesn't include the required data files because they are too large.
-In order to use geodata, the user has to download the required files and place
-them in a directory of their choice, then generate the data products.
+This program doesn't include the required data files because they are too large. In order to use geodata, the user has to download the required files and place them in a directory of their choice, then generate the data products.
 
 1. Clone the repository:
 
@@ -34,7 +32,7 @@ them in a directory of their choice, then generate the data products.
 
 3. The 2018 ACS summary file for all summary levels except tracts and block
    groups*, available
-   [here from the U.S. Census Bureau](https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_entire_sf/   All_Geographies_Not_Tracts_Block_Groups.zip)
+   [here from the U.S. Census Bureau](https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_entire_sf/All_Geographies_Not_Tracts_Block_Groups.zip)
    (6.5 GB). After extracting all folders and subfolders, move all
    the files from the subfolders to your data directory. If you are using Linux,
    `cd` into the unzipped `All_Geographies_Not_Tracts_Block_Groups` directory
@@ -82,9 +80,9 @@ them in a directory of their choice, then generate the data products.
     file with geodata.
 
 7. This project depends on [pandas](https://pandas.pydata.org/),
- and [rapidfuzz](https://github.com/rhasspy/rapidfuzz). [rapidfuzz] also depends
- on [pybind](https://github.com/pybind/pybind11). Install these first. One
- way to do so is by executing:
+   and [rapidfuzz](https://github.com/rhasspy/rapidfuzz). [rapidfuzz] also depends
+   on [pybind](https://github.com/pybind/pybind11). Install these first. One
+   way to do so is by executing:
 
         $ pip3 install pandas rapidfuzz pybind
 
