@@ -25,12 +25,11 @@ Zip codes can be complicated. Here are some other things you should know about z
 
 * That being said, there is only one default city/state designation for all addresses in a zip code. There might be others deemed acceptable by the USPS. In that situation, all addresses in that zip code can use the acceptable address, even though the zip code might be larger than the neighborhood represented by the acceptable designation. Some example of acceptable and unacceptable designations:
 
-  * **90027** has a default designation of LOS ANGELES CA. The designations HOLLYWOOD CA and LOS FELIZ CA are considered unaccpetable by the USPS, even though 90027 is in parts of both those neighborhoods.
+** '''90027''' has a default designation of LOS ANGELES CA. The designations HOLLYWOOD CA and LOS FELIZ CA are considered unaccpetable by the USPS, even though 90027 is in parts of both those neighborhoods.
 
-  * **77449** is the most populous ZCTA in the United States, with 122,814 people as of the 2019 American Community Survey. It has default designation of KATY TX and an acceptable designation of PARK ROW TX, even though it doesn't seem to be within the borders of either of those places.
+** '''77449''' is the most populous ZCTA in the United States, with 122,814 people as of the 2019 American Community Survey. It has default designation of KATY TX and an acceptable designation of PARK ROW TX, even though it doesn't seem to be within the borders of either of those places.
 
-* The first three digits of all zip codes have geographic meaning. The first digit refers to a group of states, and the first three digits represent a sectional center facility. See Wikipedia:
-[https://en.wikipedia.org/wiki/ZIP_Code#By_geography ZIP Code#By geography].
+* The first three digits of all zip codes have geographic meaning. The first digit refers to a group of states, and the first three digits represent a sectional center facility. See Wikipedia [https://en.wikipedia.org/wiki/ZIP_Code#By_geography ZIP Code#By geography].
 
 * Areas covered by sectional center facilities (see above) can be approximated by geographic areas. The last two digits, on the other hand, are often based on the alphabetical order of the city/state designations. This is the reason why two places with zip codes differing by just one digit are not necessarily close to one another.
 
@@ -53,7 +52,7 @@ Geography files do have columns for the names of the geography, and a `LOGRECNO`
 
 Unfortunately, the Census Bureau has so much data that it cannot include it all in single data files. For this reason, it is forced to break up data files once by state, then again by what it calls a sequence number. This also requires a seperate file to map the tables and their line numbers to sequence numbers.
 
-### More about data file organization
+=== More about data file organization ===
 
 geodata currently scans over 200 data files when constructing its database.
 (That database is then used to create the data products, then it is discarded.)
@@ -68,8 +67,6 @@ to determine where to obtain data for a certain `data_identifier`. More
 documentation regarding the technical aspects of geodata will be written in the
 future.
 
-### Regarding geographic identifiers
+=== Regarding geographic identifiers ===
 
-Read the U.S. Census Bureau's
-[article](https://www.census.gov/programs-surveys/geography/guidance/geo-identifiers.html)
-on geographic identifiers.
+Read the U.S. Census Bureau's [https://www.census.gov/programs-surveys/geography/guidance/geo-identifiers.html article] on geographic identifiers.
