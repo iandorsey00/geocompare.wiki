@@ -1,0 +1,103 @@
+Please contact me if you are having difficulties setting up geodata.
+
+## Dependencies
+
+* [pandas](https://pandas.pydata.org/)
+* [rapidfuzz](https://github.com/rhasspy/rapidfuzz)
+
+The latter is mostly used for search through display labels (place names).
+
+## Procedure
+
+This program doesn't include the required data files because they are too large.
+In order to use geodata, the user has to download the required files and place
+them in a directory of their choice, then generate the data products.
+
+1. Clone the repository:
+
+   ```
+   $ git clone github.com/iandorsey00/geodata
+   ```
+
+   or (ssh)
+
+   ```
+   $ git clone git@github.com:iandorsey00/geodata
+   ```
+
+2. Create the `bin` subdirectory:
+
+   ```
+   $ cd geodata
+   $ mkdir bin
+   ```
+
+3. The 2018 ACS summary file for all summary levels except tracts and block
+   groups*, available
+   [here from the U.S. Census Bureau](https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_entire_sf/   All_Geographies_Not_Tracts_Block_Groups.zip)
+   (6.5 GB). After extracting all folders and subfolders, move all
+   the files from the subfolders to your data directory. If you are using Linux,
+   `cd` into the unzipped `All_Geographies_Not_Tracts_Block_Groups` directory
+   and execute:
+
+   ```
+   find . -mindepth 2 -maxdepth 2 -type f -print -exec cp {} /path/to/your/data-dir/ \;
+   ```
+
+   All files from all subfolders should now be in your data directory. These
+   filesare geodata's primary source for data.
+
+   *geodata may work for ACS summary files for other years, but I have only
+   tested it with the 2018 ACS files.
+
+4. Download the ACS 5-year sequence table number lookup file, available
+   [here from the U.S. Census Bureau](https://www2.census.gov/programs-surveys/acs/summary_file/2018/documentation/user_tools/ACS_5yr_Seq_Table_Number_Lookup.csv)
+   (1.6 MB). Place it in your data directory. This contains table metadata.
+
+5. Download the following 2019 gazetteer files:
+
+    * [ZCTAs](https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2019_Gazetteer/2019_Gaz_place_national.zip)
+    (<1.0 MB)
+    * [Places](https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2019_Gazetteer/2019_Gaz_place_national.zip)
+    (1.0 MB)
+    * [Counties](https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2019_Gazetteer/2019_Gaz_counties_national.zip)
+    (<1.0 MB)
+    * [Core-based statistical areas](https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2019_Gazetteer/2019_Gaz_cbsa_national.zip)
+    (<1.0 MB)
+    * [Urban areas](https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2019_Gazetteer/2019_Gaz_ua_national.zip)
+    (<1.0 MB)
+    
+    ZCTAs stand for "Zip Code Tabulation Areas."
+
+    These files contains geographic data, such as land area and geographic
+    coordinates. Extract it and place it in your data directory.
+
+6. Place the following *custom* gazetteer files in your data directory:
+
+    * `bin/2019_Gaz_state_national.txt`
+
+    Though of the goals of geodata is rely on unmodified data files, the U.S.
+    Census Bureau currently does not have geographic information file for
+    states. This being the case, I have no choice but to ship a custom gazetteer
+    file with geodata.
+
+7. This project depends on [pandas](https://pandas.pydata.org/),
+ and [rapidfuzz](https://github.com/rhasspy/rapidfuzz). [rapidfuzz] also depends
+ on [pybind](https://github.com/pybind/pybind11). Install these first. One
+ way to do so is by executing:
+
+        $ pip3 install pandas rapidfuzz pybind
+
+8. Now, execute
+
+        $ python3 geodata createdb /path/to/data/dir
+
+    This will generate geodata's data products. On my system, generating the
+    database and the data products takes about one minute.
+
+### Notes
+
+* When constructing the database, there will be many notes displayed regarding
+GeoVectors that couldn't be created due to insufficient data. This is normal;
+many small places in the U.S. don't have enough data available for GeoVectors to
+be constructed.
