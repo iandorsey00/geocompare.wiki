@@ -46,7 +46,7 @@ This program doesn't include the required data files because they are too large.
    filesare geodata's primary source for data.
 
    *geodata may work for ACS summary files for other years, but I have only
-   tested it with the 2018 ACS files.
+   tested it with the 2018 ACS files and 2019 gazetteer files.
 
 4. Download the ACS 5-year sequence table number lookup file, available
    [here from the U.S. Census Bureau](https://www2.census.gov/programs-surveys/acs/summary_file/2018/documentation/user_tools/ACS_5yr_Seq_Table_Number_Lookup.csv)
