@@ -136,7 +136,7 @@ The file that creates the data products is `database/Database.py`.
 
 In this file, a `cursor` object from the [`sqlite3`](https://docs.python.org/3.8/library/sqlite3.html) library is used for database operations.
 
-== Creation algorithm ==
+### Creation algorithm
 
 * Create `table_metadata` table – The names of the columns and where to find them
 * Create `geographies` table – Geography names and how to join them to `geoheaders`
@@ -152,3 +152,13 @@ In this file, a `cursor` object from the [`sqlite3`](https://docs.python.org/3.8
 * Create `DemographicProfile` instances using the `geodata` table
 * Calculate medians and standard deviation for data for use with `GeoVectors`
 * Create `GeoVector` instances using the `geodata` table plus median and standard deviation data
+
+### General algorithm for table creation
+
+* Set a table name, e.g. `this_table_name = 'table_metadata'`.
+* Get columns using the helper method `get_tm_columns`, for example `columns = self.get_tm_columns(self.path)`. This is a list of column names.
+* Get the column definitions, for example `column_defs = list(map(lambda x: x + ' TEXT', columns))`. This is a list of strings with the column definitions in SQL format to be used by SQLite.
+* Get the path of the file from which to read rows.
+* Read the rows with [`csv.reader`](https://docs.python.org/3/library/csv.html).
+* Actually create the table with `create_table`.
+* Print some lines of the table for debugging purposes, often with `debug_output_table`.
