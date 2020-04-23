@@ -1,0 +1,7 @@
+First, perform the steps described in [[setup]].
+
+== Let's look for big houses ==
+
+Let's say you want to live in a bigger house, and want to know where the biggest houses in the U.S. are. For that, execute the following in the top directory of the project.
+
+ $ python3 geodata view sl median_rooms -c states+
