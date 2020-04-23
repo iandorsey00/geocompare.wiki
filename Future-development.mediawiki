@@ -1,3 +1,4 @@
 == Next steps for development ==
 
-* Write [[technical documentation]]
+* Performance improvements?
+* Modularization?
