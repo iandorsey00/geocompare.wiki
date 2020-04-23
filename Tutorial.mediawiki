@@ -117,7 +117,7 @@ Some of these counties aren't very large though. There is an optional argument <
 
 === Viewing detailed information about a geography ===
 
-Since New York is too cold in the winter, we'll choose Fairfax County. To view more information about it, let's look at its <code>[[Commands#DemographicProfiles|DemographicProfile]]</code>. In this case, instead of <code>view sl</code>, we'll use <code>view dp</code>, followed by the exact <code>display_label</code> (the name of each place as it appears above) inside quotes.
+Since New York is too cold in the winter, we'll choose Fairfax County. To view more information about it, let's look at its [[Commands#DemographicProfiles|<code>DemographicProfile</code>]]. In this case, instead of <code>view sl</code>, we'll use <code>view dp</code>, followed by the exact <code>display_label</code> (the name of each place as it appears above) inside quotes.
 
  $ python3 geodata view dp "Fairfax County, Virginia"
  ---------------------------------------------------------------------
@@ -150,9 +150,9 @@ Since New York is too cold in the winter, we'll choose Fairfax County. To view m
   Median rent                                                  $1,732 
  ---------------------------------------------------------------------
 
-=== Viewing similar geographies ===
+== Viewing similar geographies ==
 
-Since you like Fairfax County so much, you decide to view what geographies are the most similar to it. For that, we will use <code>view gv</code> to view <code>[[Commands#GeoVectors|GeoVectors]]</code>:
+Since you like Fairfax County so much, you decide to view what geographies are the most similar to it. For that, we will use <code>view gv</code> to view [[Commands#GeoVectors|<code>GeoVectors</code>]]:
 
  $ python3 geodata view gv "Fairfax County, Virginia"
  The most demographically similar geographies are:
@@ -177,7 +177,7 @@ Since you like Fairfax County so much, you decide to view what geographies are t
   Fairfax city, Virginia                                        100  75  43  54  57  57  70  78  9.35
  ---------------------------------------------------------------------------------------------------------
 
-=== Searching for geographies ===
+== Searching for geographies ==
 
 You can also search for geographies by a keyword. Let's say you forgot which state the place called "Oconomowoc" was in. For that, we would run:
 
@@ -202,4 +202,4 @@ You can also search for geographies by a keyword. Let's say you forgot which sta
   Wasco County, Oregon                                        25,866
  --------------------------------------------------------------------
 
-<code>search</code> is also useful if you forget the <code>display_label</code> of a place, since they must be entered exactly. For example, for Arlington, Virgina, you would need to enter the <code>Arlington, Virginia</code>, you would need to enter the <code>display_label</code> "Arlington CDP, Virginia."
+[[Commands#search|<code>search</code>]] is also useful if you forget the <code>display_label</code> of a place, since they must be entered exactly. For example, for Arlington, Virgina, you would need to enter the <code>Arlington, Virginia</code>, you would need to enter the <code>display_label</code> "Arlington CDP, Virginia."
