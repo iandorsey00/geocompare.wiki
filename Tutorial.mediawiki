@@ -202,4 +202,4 @@ You can also search for geographies by a keyword. Let's say you forgot which sta
   Wasco County, Oregon                                        25,866
  --------------------------------------------------------------------
 
-[[Commands#search|<code>search</code>]] is also useful if you forget the <code>display_label</code> of a place, since they must be entered exactly. For example, for Arlington, Virgina, you would need to enter the <code>Arlington, Virginia</code>, you would need to enter the <code>display_label</code> "Arlington CDP, Virginia."
+[[Commands#search-for-display-labels|<code>search</code>]] is also useful if you forget the <code>display_label</code> of a place, since they must be entered exactly. For example, for Arlington, Virgina, you would need to enter the <code>Arlington, Virginia</code>, you would need to enter the <code>display_label</code> "Arlington CDP, Virginia."
