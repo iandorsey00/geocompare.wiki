@@ -46,7 +46,7 @@ context_filter(input_instances, args_context, args_pop_filter, gv=False)
 For `DemographicProfiles`, it's most commonly used like this:
 
 ```
-d = initalize_database()
+d = initialize_database()
 dpi_instances = d['demographicprofiles']
 dpi_instances = context_filter(dpi_instances, args.context, args.pop_filter)
 ```
@@ -82,6 +82,73 @@ Above, sls contains the final list of `DemographicProfile` instances for superla
 
 | Data type | Command |
 |-----------|---------|
-| GeoVectors| `compare_geovectors` |
+| GeoVectors | `compare_geovectors` |
 | `DemographicProfiles` | `get_dp` |
 | Superlatives & Antisuperlatives | `superlatives` |
+
+#### Typical algorithm for data display
+
+geodata makes it easy to manipulate data instances for useful output. The general algorithm is as follows:
+
+* Load the data
+* Filter the data
+* Display the data
+
+Command line arguments are obtained with [`argparse`](https://docs.python.org/3/library/argparse.html) and the `args` object. See bottom portion of file.
+
+##### Loading data
+
+Most data display methods will use:
+
+```
+d = initialize_database()
+data_instances = d[DATA_INTERFACE_TYPE]
+```
+
+For example:
+
+```
+d = initialize_database()
+dpi_instances = d['demographicprofiles']
+```
+
+##### Filtering data
+
+The `context_filter` function is useful for filtering by context and group.
+
+```
+dpi_instances = context_filter(dpi_instances, args.context, args.pop_filter)
+```
+
+Other than that, the Python built-in functions [`filter`](https://docs.python.org/3/library/functions.html#filter) and [`sorted`](https://docs.python.org/3/library/functions.html#sorted) can be used for determine what data is to be displayed.
+
+##### Displaying the data
+
+geodata currently uses print helper functions (like `sl_print_line`) for display rows of data while iterating through lists of data instances.
+
+### Database.py
+
+See [#Data product creation]
+
+## Data product creation
+
+The file that creates the data products is `database/Database.py`.
+
+In this file, a `cursor` object from the [`sqlite3`](https://docs.python.org/3.8/library/sqlite3.html) library is used for database operations.
+
+== Creation algorithm ==
+
+* Create `table_metadata` table – The names of the columns and where to find them
+* Create `geographies` table – Geography names and how to join them to `geoheaders`
+* Create `geoheaders` table – Geographic information about geographies
+* Get the information we need to get the data
+  * Specify table IDs and line numbers (which are known as data identifiers of the format `TABLEID_LINENUMBER` once put together, for example `B01003_1`)
+  * Get table metadata
+  * Get sequence numbers (so that we know what files to read from)
+  * From the sequence numbers, get the needed files
+  * Get the needed positions (find out which two commas to read between)
+* Create the `data` table using the information above – Demographic information about geographies
+* Join the `geographies`, `geoheaders` and `data` tables together into a table called `geodata`
+* Create `DemographicProfile` instances using the `geodata` table
+* Calculate medians and standard deviation for data for use with `GeoVectors`
+* Create `GeoVector` instances using the `geodata` table plus median and standard deviation data
