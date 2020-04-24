@@ -14,5 +14,6 @@ Currently, this project supports places and counties in the United States.
 * [[Argument types]]
 * [[Commands]]
 * [[Technical documentation]]
+* [[Glossary]]
 * [[About the U.S. Census Bureau]]
 * [[Future development]]
