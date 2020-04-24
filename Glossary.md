@@ -1,6 +1,6 @@
 Note: Words in _italics_ appear as entries elsewhere in the glossary.
 
-* **Category** – A group of _comps_ that can be used as shorthand to specify multiple _comps_ for the `geodata tocsv` command. See [[Commands#csv-files-tocsv]].
+**Category** – A group of _comps_ that can be used as shorthand to specify multiple _comps_ for the `geodata tocsv` command. See [[Commands#csv-files-tocsv]].
 
 **Comp** – Refers to _component_ (sense 1) and _compound_. See [[Argument-types#comps--components-compounds-and-their-categories]].
 
