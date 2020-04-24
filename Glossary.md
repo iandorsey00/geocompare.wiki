@@ -35,6 +35,8 @@ Note: Words in _italics_ appear as entries elsewhere in the glossary.
 
 **`GeoVector`** – A _data interface_ that converts demographic data into scores of 1 to 100 that are used as _components_ (sense 2) to position multi-dimensional vectors representing each place. Distances between two `GeoVectors` can be calculated to find the degree of demographic similarity between two geographies.
 
+**Group** – A part of a _context_ that represents a geography that constrains the geographies to be displayed. See [[Argument types#contexts]].
+
 **Long GEOID**, **Long geo ID** – See _geographic identifier_.
 
 **Line number** – The row a certain _Table ID_ that contains the data specified. See _data file_.
