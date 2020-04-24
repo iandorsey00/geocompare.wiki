@@ -23,7 +23,7 @@ geodata
 
 This file parses arguments (using the official Python library [`argparse`](https://docs.python.org/3/library/argparse.html)) and contains high-level functions to display data.
 
-Data is contained in either `DemographicProfile` instances (see [#DemographicProfile.py] or `GeoVector` instances (see [#GeoVector.py]).
+Data is contained in either `DemographicProfile` instances (see [[#DemographicProfile.py]] or `GeoVector` instances (see [[#GeoVector.py]]).
 
 For there to be data display, the data products must first be created from the data files. In this file, the method that does this called `create_data_products(args)`. The database creation process is explained in [#Database creation].
 
@@ -128,7 +128,7 @@ geodata currently uses print helper functions (like `sl_print_line`) for display
 
 ### Database.py
 
-See [#Data product creation]
+See [[#Data product creation]]
 
 ## Data product creation
 
