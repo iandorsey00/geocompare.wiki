@@ -21,7 +21,7 @@ Note: Words in _italics_ appear as entries elsewhere in the glossary.
 
 **Display label** – The name of the geography and the label the U.S. Census Bureau to describe a particular _GEOID_. For example, "Seattle city, Washington".
 
-**Gazetteer files** – Files that provide geographic information about geographies. Currently, they beign with `2019_Gaz`.
+**Gazetteer files** – Files that provide geographic information about geographies. Currently, they begin with `2019_Gaz`.
 
 **Geographic identifier** – An identifier inside _geography files_ that uniquely identify a geography. See the U.S. Census Bureau's [article](https://www.census.gov/programs-surveys/geography/guidance/geo-identifiers.html) on the matter.
 
