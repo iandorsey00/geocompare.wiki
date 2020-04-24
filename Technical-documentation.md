@@ -136,6 +136,16 @@ The file that creates the data products is `database/Database.py`.
 
 In this file, a `cursor` object from the [`sqlite3`](https://docs.python.org/3.8/library/sqlite3.html) library is used for database operations.
 
+### Types of data files
+
+* Gazetteer files – Files that start with `2019_Gaz`. They contain geographic information about geographies, like latitude and longitude coordinates. Currently, geodata only uses the `ALAND_SQMI` field to calculate population densities.
+* ACS_5yr_Seq_Table_Number_Lookup.csv – This contains information about data fields, such the column descriptions, sequence numbers (what files the data is located in) and positions (between which pairs of commas the data is located).
+* Data files – Series of data files organized by state plus US data files for geographies not fully contained within states. Format: `e2018STSEQ000.txt`, where `ST` is the two-letter abbreviation for that state (or `US`) and SEQ is the three-digit sequence number. For example, `e20185al001000.txt`. A row of data in these files is uniquely identified by the `STATE` and `LOGRECNO` fields.
+* Geography files – Format: `20185st.csv`, where st is the two-letter state abbreviation (or `us`). These files provide metadata for geographies, such as `GEOID`s and `LOGRECNO`s, summary levels (see [[About the U.S. Census Bureau#Geographies]], and display labels (geography names). These files can be joined to data files using state abbreviations and `LOGRECNO`s.
+
+*Note: Files that start with `m` are margin of error files. geodata doesn't currently provide margin of error information, and these files are currently not used in geodata.*
+* 
+
 ### Creation algorithm
 
 * Create `table_metadata` table – The names of the columns and where to find them
@@ -148,6 +158,7 @@ In this file, a `cursor` object from the [`sqlite3`](https://docs.python.org/3.8
   * From the sequence numbers, get the needed files
   * Get the needed positions (find out which two commas to read between)
 * Create the `data` table using the information above – Demographic information about geographies
+  * Data inserted using `WHERE` statements by state and `LOGRECNO` columns
 * Join the `geographies`, `geoheaders` and `data` tables together into a table called `geodata`
 * Create `DemographicProfile` instances using the `geodata` table
 * Calculate medians and standard deviation for data for use with `GeoVectors`
