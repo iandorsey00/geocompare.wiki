@@ -252,7 +252,7 @@ from tools.data.county_geoid_to_name import county_geoid_to_name
 * `county_to_places.py` contains a dictionary meant to convert county GEOIDs to place GEOIDs that are fully or partially contained inside the county.
 * `places_to_county.py` contains a dictionary meant to convert place GEOIDs that are fully or partially contained inside the county to county GEOIDs.
 
-### `geodata_safedivision`
+### `geodata_safedivision.py`
 
 Import statement:
 
