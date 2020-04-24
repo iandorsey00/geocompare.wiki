@@ -6,4 +6,5 @@
 * [[Commands]]
 * [[Technical documentation]]
 * [[About the U.S. Census Bureau]]
+* [[Glossary]]
 * [[Future development]]
