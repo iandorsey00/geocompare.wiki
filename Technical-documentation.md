@@ -314,5 +314,48 @@ Keys, however, are still used to specify groups in contexts (see [[Argument-type
 Provides facilities to convert to and from abbreviations, short state GEOIDs, and state names.
 
 * `self.name_to_geoid`
-* `self.get_state(geoname)` – For input of the format GEONAME, STATE, get the "STATE" portion. For example, if `geoname` were "New York city, New York", the function would return "New York".
+* `self.get_state(geoname)` – For input of the format "GEONAME, STATE", get the "STATE" portion. For example, if `geoname` were "Albany city, New York", the function would return "New York".
 * `self.get_abbrevs(lowercase=False, inc_us=False)` – If `inc_us` is true, "United States" would return "US" or "us" depending on the value of `lowercase`.
+* `self.get_abbrev(name, lowercase=False)` – Transforms a state name into its abbreviation.
+* `self.get_name(abbrev)` – Transforms a state abbreviation into its name.
+
+### `SummaryLevelTools.py`
+
+Import statement:
+
+```
+from tools.SummaryLevelTools import SummaryLevelTools
+```
+
+geodata currently supports the following summary levels. For more information about summary levels, see [[About-the-U.S.-Census-Bureau#geographies]].
+
+| Summary level code | Description |
+|---------------|-------------|
+| `040` | State |
+| `050` | County |
+| `160` | Place |
+| `310` | CBSA (core-based statistical area). These consist of metro (metropolitan) areas and micro (micropolitan) areas. |
+| `400` | Urban area |
+| `860` | ZCTA (zip code tabulation area, five digits) |
+
+* `unpack_context(context)` – This is used to process strings provided for the optional context (`-c`) argument. See [[Argument types#contexts]]. It returns the following tuple:
+
+```
+(universe_sl, group_sl, group)
+```
+
+where `universe_sl` is the summary level code of the universe, `group_sl` is the summary level code of the group, and group is the group part of the context string.
+
+## Other algorithms
+
+### How to process contexts
+
+Execute the following:
+
+```
+from tools.SummaryLevelTools import SummaryLevelTools
+slt = SummaryLevelTools()
+universe_sl, group_sl, group = slt.unpack_context(args.context)
+```
+
+(`args.context` comes from command-line processing at the bottom of `__main__.py`.) See above for an explanation of `slt.unpack_context`. Conditionals can then be written to filter instances of `DemographicProfile` in order to display the needed data. See [[Argument types#contexts]] and [[#DemographicProfile.py]].
