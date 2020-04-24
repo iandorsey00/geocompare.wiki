@@ -1,6 +1,6 @@
 Note: Words in _italics_ appear as entries elsewhere in the glossary.
 
-**Comp** – Refers to _component_ (sense 1) and _compound_. See [[Argument-types#comps--components-compounds-and-their-categories|Argument types#Comps]].
+**Comp** – Refers to _component_ (sense 1) and _compound_. See [[Argument-types#comps--components-compounds-and-their-categories]].
 
 **Component**
 1. One of the two types of _comps_, the other being _compound_. Data extracted directly from vanilla files provided by the U.S. Census Bureau.
@@ -9,9 +9,13 @@ Note: Words in _italics_ appear as entries elsewhere in the glossary.
 
 **Compound** – Data not available directly from vanilla Census files. Most often, it is a ratio of a certain population subclass and the total population.
 
-**Data files** – Data files that provide demographic data about geographies.
+**Data files** – Data files that provide demographic data about geographies. File name format: `e20185[st][seq_num]000.txt`. Example: `e20185ak0001000.txt`.
 
-**Gazetteer files** – Files that provide geographic information about geographies.
+**Data interface** – Classes that allow geodata to interact with Census data, located in the `datainterface` subpackage. The two current data interfaces are _`DemographicProfile`_ and _`GeoVector`_.
+
+**`DemographicProfile`** – The primary class used in geodata for representing geographies and storing demographic information. See [[Technical documentation#DemographicProfile.py]]
+
+**Gazetteer files** – Files that provide geographic information about geographies. Currently, they beign with `2019_Gaz`.
 
 **Geographic identifier** – An identifier inside _geography files_ that uniquely identify a geography. See the U.S. Census Bureau's [article](https://www.census.gov/programs-surveys/geography/guidance/geo-identifiers.html) on the matter.
 
@@ -19,7 +23,9 @@ Note: Words in _italics_ appear as entries elsewhere in the glossary.
 
 * **Long geographic identifier** – The entire geographic identifier.
 
-**Geography files** – Files that provide Census metadata about geographies, include the geo ID and `LOGRECNO`.
+**Geography files** – Files that provide Census metadata about geographies, include the geo ID and `LOGRECNO`. File name format: `g20185[st].csv`. Example: `g20185al.csv`. There are also `.txt` version, but geodata currently only uses the CSV files.
+
+**`GeoVector`** – A _data interface_ that converts demographic data into scores of 1 to 100 that are used as _components_ (sense 2) to position multi-dimensional vectors representing each place. Distances between two `GeoVectors` can be calculated to find the degree of demographic similarity between two geographies.
 
 **Long GEOID**, **Long geo ID** – See _geographic identifier_.
 
