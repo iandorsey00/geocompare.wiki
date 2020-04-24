@@ -173,3 +173,146 @@ In this file, a `cursor` object from the [`sqlite3`](https://docs.python.org/3.8
 * Read the rows with [`csv.reader`](https://docs.python.org/3/library/csv.html).
 * Actually create the table with `create_table`.
 * Print some lines of the table for debugging purposes, often with `debug_output_table`.
+
+## Other files
+
+### `DemographicProfile.py`
+
+Import statement:
+
+```
+from datainterface.DemographicProfile import DemographicProfile
+```
+
+geodata's primary class for storing demographic data.
+
+The class requires a `db_row` argument, which is provided in `Database.py` by having `sqlite3.cursor` execute `SELECT * FROM geodata` after creation of the `geodata` table (see `Database.py`). If the instance represents a place (summary level `150`), the class also uses `CountyTools.py` (see below) to determine what county/ies the contain the place. The names of the county/ies are stored in the `self.counties_display` list.
+
+`self.rh` is a dictionary that stores row headers.
+
+`self.rc` (raw components) store raw data for components (see [[Argument-types#comps--components-compounds-and-their-categories|Argument types#Comps]] that comes straight from the database. It can be useful for sorting and filtering.
+
+`self.fc` (formatted components) store components meant for printing.
+
+`self.c` (compounds) store compounds – the result of arithmetic operations on components (for example, the percent of people 25 and older with a bachelor's degree).
+
+`self.fcd` (formatted compounds) store compounds meant for printing.
+
+To the extent possible, the keys of the dictionary above are kept consistent. For more information about the keys, see [[Argument-types#comps--components-compounds-and-their-categories|Argument types#Comps]].
+
+ Most of the remainder of the file is used for displaying representation of class instances.
+
+### `GeoVector.py`
+
+Import statement:
+
+```
+from datainterface.DemographicProfile import DemographicProfile
+```
+
+As in `DemographicProfile` above, this class requires a `db_row` argument, which is provided in `Database.py` by having `sqlite3.cursor` execute `SELECT * FROM geodata` after creation of the `geodata` table (see `Database.py`). Other than that, it also requires dictionaries containing the medians and standard deviations for the data in each `db_row`. These dictionaries are created in `Database.py` with the help of [numpy](https://numpy.org/) (see lines 581-636 in `Database.py`).
+
+Also as in `DemographicProfile` above, `GeoVector` instances create `self.counties_display`, a list storing the county/ies that contain the places (summary level `150`).
+
+Note that the word "component" has multiple meanings in geodata. In the way it is used in `DemographicProfiles` above, it means data pulled straight from the Census data files. In `GeoVectors`, however, it refers to a component of the vector; that is, the value for each dimension (see [[Glossary]]).
+
+`self.d` (data) stores the raw data from `db_row`.
+
+`self.rs` (raw subcomponents) stores the raw numerical values for each subcomponent.
+
+`self.med` (medians) store medians for each subcomponent.
+
+`self.sd` (standard deviations) store standard deviations for each subcomponent.
+
+After these dictionaries are finished, the subcomponent scores are calculated, and their results are stores in `self.s`. For information regarding the calculation method for subcomponent scores, see [[Commands#the-geovector-score-calculation-method-in-detail]].
+
+Key names are kept consistent to the extent possible between dictionaries listed above.
+
+Finally, the subcomponent scores are weighted, then stores in `self.ws`. Most of the remainder of the file is used for displaying representation of class instances.
+
+### data
+
+Import statement:
+
+```
+from tools.data.[...] import [...]
+```
+
+Import example:
+
+```
+from tools.data.county_geoid_to_name import county_geoid_to_name
+```
+
+*Note: All GEOIDs below refer to short GEOIDs; that is the part of the long GEOIDs that occur after `US`.*
+
+* `county_geoid_to_name.py` contains a dictionary meant to convert county GEOIDs to names (display labels).
+* `county_name_to_geoid.py` contains a dictionary meant to convert county names (display labels) to GEOIDs.
+* `county_names.py` contains a list of county names.
+* `county_to_places.py` contains a dictionary meant to convert county GEOIDs to place GEOIDs that are fully or partially contained inside the county.
+* `places_to_county.py` contains a dictionary meant to convert place GEOIDs that are fully or partially contained inside the county to county GEOIDs.
+
+### `geodata_safedivision`
+
+Import statement:
+
+```
+from tools.geodata_safedivision import gdsd
+```
+
+Many compounds in geodata are produced by dividing the number of people by the total population of a geography. Unfortunately, many geographies have a population of zero, which results in division by zero. This file provides a method `gdsd` for more control over what happens when division by zero is encountered. As a result, geodata always uses `gdsd` when creating compounds.
+
+#### `gdsd`
+
+Specification:
+
+```
+gdsd(dividend, divisor, verbose=False, divbyzero=0)
+```
+
+Returns the quotient of `dividend` and `divisor`, unless the divisor is 0, in which case `divbyzero` is returned. If `verbose` is set to `true`, more information about the actions of `gdsd` is printed to `stdout`.
+
+### `geodata_typecast.py`
+
+Import statement:
+
+```
+from tools.data.geodata_typecast import gdt, gdti, gdtf
+```
+
+`gdt` stands for "geodata typecast." It and its wrapper functions `gdti` and `gdtf` are meant to clean up dirty data and tolerate errors.
+
+Specifications:
+
+```
+gdt(input_val, dtype='default', verbose=False, not_num=numpy.nan, allow_negs=True)
+```
+
+* `input_val` – The value to be converted.
+* `dtype` – If set to `'default'`, `gdt` decides what number format to convert the `input_val` to. If it's `'int`, geodata will convert to an `int` (any fractional value with be truncated). If it's `'float'`, `gdt` will output the `input_val` as a float.
+* `not_num` – What number to return if there are no digits whatsoever in the `input_val`.
+* `allow_negs` – If false, the character `-` is treated as garbage and ignored. If true, the first occurance of `-` is treated as a negative sign.
+
+### `initialize_sqlalchemy.py`
+
+[SQLAlchemy](https://www.sqlalchemy.org/) was used in earlier version of geodata to help manage object relations. However, due to bad performance (the data products used to take about a half an hour to create on my machine), only the `sqlite3` library for Python is still used to create the databases. As a result, this file is not currently used in geodata.
+
+### `KeyTools.py`
+
+Import statement:
+
+```
+from tools.KeyTools import KeyTools
+```
+
+The original vision for `KeyTools` was to be able to easily join data from many files in which place names aren't necessarily consistent and where there are no standard geography IDs. Currently, this is considered beyond the scope of geodata.
+
+Keys, however, are still used to specify groups in contexts (see [[Argument-types#contexts]]). `self.key_to_county_name` and 'self.county_name_to_key` are both used to county name/key conversion. The key parts are used for groups within contexts.
+
+### `StateTools.py`
+
+Provides facilities to convert to and from abbreviations, short state GEOIDs, and state names.
+
+* `self.name_to_geoid`
+* `self.get_state(geoname)` – For input of the format GEONAME, STATE, get the "STATE" portion. For example, if `geoname` were "New York city, New York", the function would return "New York".
+* `self.get_abbrevs(lowercase=False, inc_us=False)` – If `inc_us` is true, "United States" would return "US" or "us" depending on the value of `lowercase`.
