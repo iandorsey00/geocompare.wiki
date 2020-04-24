@@ -1,5 +1,7 @@
 Note: Words in _italics_ appear as entries elsewhere in the glossary.
 
+* **Category** – A group of _comps_ that can be used as shorthand to specify multiple _comps_ for the `geodata tocsv` command. See [[Commands#csv-files-tocsv]].
+
 **Comp** – Refers to _component_ (sense 1) and _compound_. See [[Argument-types#comps--components-compounds-and-their-categories]].
 
 **Component**
@@ -9,11 +11,15 @@ Note: Words in _italics_ appear as entries elsewhere in the glossary.
 
 **Compound** – Data not available directly from vanilla Census files. Most often, it is a ratio of a certain population subclass and the total population.
 
+**Context** – An argument type used to specify what geographies to display. It consists of a _universe_ (sense 1) and a _group_. See [[Argument types#contexts]].
+
 **Data files** – Data files that provide demographic data about geographies. File name format: `e20185[st][seq_num]000.txt`. Example: `e20185ak0001000.txt`.
 
 **Data interface** – Classes that allow geodata to interact with Census data, located in the `datainterface` subpackage. The two current data interfaces are _`DemographicProfile`_ and _`GeoVector`_.
 
 **`DemographicProfile`** – The primary class used in geodata for representing geographies and storing demographic information. See [[Technical documentation#DemographicProfile.py]]
+
+**Display label** – The name of the geography and the label the U.S. Census Bureau to describe a particular _GEOID_. For example, "Seattle city, Washington".
 
 **Gazetteer files** – Files that provide geographic information about geographies. Currently, they beign with `2019_Gaz`.
 
@@ -24,6 +30,8 @@ Note: Words in _italics_ appear as entries elsewhere in the glossary.
 * **Long geographic identifier** – The entire geographic identifier.
 
 **Geography files** – Files that provide Census metadata about geographies, include the geo ID and `LOGRECNO`. File name format: `g20185[st].csv`. Example: `g20185al.csv`. There are also `.txt` version, but geodata currently only uses the CSV files.
+
+**GEOID**, **geo ID** – See _geographic identifier_.
 
 **`GeoVector`** – A _data interface_ that converts demographic data into scores of 1 to 100 that are used as _components_ (sense 2) to position multi-dimensional vectors representing each place. Distances between two `GeoVectors` can be calculated to find the degree of demographic similarity between two geographies.
 
@@ -51,3 +59,8 @@ Currently, geodata supports the following summary level codes.
 | `310` | CBSA (core-based statistical area). These consist of metro (metropolitan) areas and micro (micropolitan) areas. |
 | `400` | Urban area |
 | `860` | ZCTA (zip code tabulation area, five digits) |
+
+**Universe**
+1. A part of a _context_ that specifies the type of geographies to display. See [[Argument types#context]].
+
+2. For a particular table, the demographic class that all line number belong to. For example, the universe of many tables is the total population.
