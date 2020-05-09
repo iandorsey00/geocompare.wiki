@@ -4,7 +4,7 @@ First, perform the steps described in [[setup]].
 
 Let's say you want to live in a bigger house, and want to know where the biggest houses in the U.S. are. For that, execute the following in the top directory of the project.
 
- $ python3 geodata view sl median_rooms -c states+
+ $ python3 geodata view hv median_rooms -c states+
 
 This will give us the following output:
 
@@ -32,9 +32,9 @@ This will give us the following output:
 
 Now we know that the median house in Utah has the largest number of rooms. Let's take a look at the syntax.
 
- $ python3 geodata view sl median_rooms -c states+
+ $ python3 geodata view hv median_rooms -c states+
 
-<code>python3</code> invokes the python interpreter. <code>geodata</code> executes this program. <code>view</code> refers to a set of commands used for viewing data (see [[commands]] for documentation on subcommands). <code>sl</code> means "superlatives" – this subcommand will list the geographic areas that rank highest with regard to a certain characteristic (<code>asl</code> would have done exactly the opposite). <code>median_rooms</code> is a <code>comp</code>, which are ways to specify types of data (see [[Argument-types#comps--components-compounds-and-their-categories|Argument types#Comps]] for more information about <code>comps</code> and a list of them).
+<code>python3</code> invokes the python interpreter. <code>geodata</code> executes this program. <code>view</code> refers to a set of commands used for viewing data (see [[commands]] for documentation on subcommands). <code>hv</code> means "highest values" – this subcommand will list the geographic areas that rank highest with regard to a certain characteristic (<code>lv</code> stands for "lowest values;" it would have done exactly the opposite). <code>median_rooms</code> is a <code>comp</code>, which are ways to specify types of data (see [[Argument-types#comps--components-compounds-and-their-categories|Argument types#Comps]] for more information about <code>comps</code> and a list of them).
 
 Finally, we have an optional argument specified by <code>-c</code> which indicates that a context follows. <code>states+</code> refers to a universe, which specifies what types of geographies to display. See [[Argument-types#universes]].
 
@@ -44,7 +44,7 @@ So, the command above means "list the states that rank highest with regards to m
 
 Utah is a big state, so we want to know where the big houses are. For that, we will need to change the context to include a group (see [[Argument types#groups]]). Lets say we wanted to look at counties. The universe for that would be <code>counties+</code>. But specifying <code>counties+</code> would list all counties in the United States, since there is no group. To use a state as a group, we append its abbreviation after the universe, in this case <code>counties+ut</code>. We are now ready to run our command.
 
- $ python3 geodata view sl median_rooms -c counties+ut
+ $ python3 geodata view hv median_rooms -c counties+ut
  -----------------------------------------------------------------------------------------
   County in Utah                                    Total population         Median rooms
  -----------------------------------------------------------------------------------------
@@ -71,7 +71,7 @@ Though Morgan County, Utah has the largest number of median rooms in Utah, not a
 
 Let's say we don't mind what number of rooms there are in whole state, and we want to perform a localized search. In that case, a group is not needed. We could simply run
 
- $ python3 geodata view sl median_rooms -c counties+
+ $ python3 geodata view hv median_rooms -c counties+
  -----------------------------------------------------------------------------------------
   County                                            Total population         Median rooms
  -----------------------------------------------------------------------------------------
@@ -94,7 +94,7 @@ Let's say we don't mind what number of rooms there are in whole state, and we wa
 
 Some of these counties aren't very large though. There is an optional argument <code>-p</code> which allows us to search through counties with larger population. That argument specifies what's called a [[Argument types#pop_filters population filters|population filter]]. For example, <code>-p 1,000,000</code> will only display geographies with populations over 1,000,000.
 
- $ python3 geodata view sl median_rooms -c counties+ -p 1,000,000
+ $ python3 geodata view hv median_rooms -c counties+ -p 1,000,000
  -----------------------------------------------------------------------------------------
   County                                            Total population         Median rooms
  -----------------------------------------------------------------------------------------
@@ -117,7 +117,7 @@ Some of these counties aren't very large though. There is an optional argument <
 
 === Viewing detailed information about a geography ===
 
-Since New York is too cold in the winter, we'll choose Fairfax County. To view more information about it, let's look at its [[Commands#DemographicProfiles|<code>DemographicProfile</code>]]. In this case, instead of <code>view sl</code>, we'll use <code>view dp</code>, followed by the exact <code>display_label</code> (the name of each place as it appears above) inside quotes.
+Since New York is too cold in the winter, we'll choose Fairfax County. To view more information about it, let's look at its [[Commands#DemographicProfiles|<code>DemographicProfile</code>]]. In this case, instead of <code>view hv</code>, we'll use <code>view dp</code>, followed by the exact <code>display_label</code> (the name of each place as it appears above) inside quotes.
 
  $ python3 geodata view dp "Fairfax County, Virginia"
  ---------------------------------------------------------------------
