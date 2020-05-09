@@ -237,48 +237,51 @@ The aim of appearance mode is to calculate how similar two areas appear.
 
 ## Other features
 
-### Superlatives and antisuperlatives
+### Highest and lowest values
 
-Usage for superlatives:
+Usage for highest values:
 
-    usage: geodata view sl [-h] [-d DATA_TYPE] [-p POP_FILTER] [-c CONTEXT] [-n N]
-                          comp
+```
+usage: geodata view hv [-h] [-d DATA_TYPE] [-p POP_FILTER] [-c CONTEXT] [-n N]
+                       comp
 
-    View places that rank highest with regard to a certain characteristic.
+View places that rank highest with regard to a certain characteristic.
 
-    positional arguments:
-      comp             the comp that you want to rank
+positional arguments:
+  comp                  the comp that you want to rank
 
-    optional arguments:
-      -h, --help            show this help message and exit
-      -d DATA_TYPE, --data_type DATA_TYPE
-                            c: component; cc: compound
-      -p POP_FILTER, --pop_filter POP_FILTER
-                            filter by population
-      -c CONTEXT, --context CONTEXT
-                            use geographies within state
-      -n N                  number of rows to display
+optional arguments:
+  -h, --help            show this help message and exit
+  -d DATA_TYPE, --data_type DATA_TYPE
+                        c: component; cc: compound
+  -p POP_FILTER, --pop_filter POP_FILTER
+                        filter by population
+  -c CONTEXT, --context CONTEXT
+                        group of geographies to display
+  -n N                  number of rows to display
+```
 
-Usage for antisuperlatives:
+Usage for lowest values:
 
-    usage: geodata view asl [-h] [-d DATA_TYPE] [-p POP_FILTER] [-c CONTEXT]
-                            [-n N]
-                            comp
+```
+usage: geodata view lv [-h] [-d DATA_TYPE] [-p POP_FILTER] [-c CONTEXT] [-n N]
+                       comp
 
-    View places that rank lowest with regard to a certain characteristic.
+View places that rank lowest with regard to a certain characteristic.
 
-    positional arguments:
-      comp             the comp that you want to rank
+positional arguments:
+  comp                  the comp that you want to rank
 
-    optional arguments:
-      -h, --help            show this help message and exit
-      -d DATA_TYPE, --data_type DATA_TYPE
-                            c: component; cc: compound
-      -p POP_FILTER, --pop_filter POP_FILTER
-                            filter by population
-      -c CONTEXT, --context CONTEXT
-                            use geographies within state
-      -n N                  number of rows to display
+optional arguments:
+  -h, --help            show this help message and exit
+  -d DATA_TYPE, --data_type DATA_TYPE
+                        c: component; cc: compound
+  -p POP_FILTER, --pop_filter POP_FILTER
+                        filter by population
+  -c CONTEXT, --context CONTEXT
+                        group of geographies to display
+  -n N                  number of rows to display
+```
 
 *Note: `view` above can be abbreviated as `v`*
 
@@ -286,10 +289,10 @@ For information about `pop_filter`s and `context`s, see *Argument types*.
 
 ---
 
-Superlatives and antisuperlatives allow you to get the geographies with the
+Highest and lowest values allow you to get the geographies with the
 highest or lowest values of a certain demographic characteristic. For example:
 
-    $ python3 geodata v sl per_capita_income -p 50000 -c p+
+    $ python3 geodata v hv per_capita_income -p 50000 -c p+
     -----------------------------------------------------------------------------------------
      Place                                             Total population    Per capita income
     -----------------------------------------------------------------------------------------
@@ -323,7 +326,7 @@ See *Comps – Components and compounds* in *Argument types*.
 
 See below for an example of use with a `context` (see *Argument types*).
 
-    $ python3 geodata view sl median_year_structure_built -c ny
+    $ python3 geodata view hv median_year_structure_built -c ny
     -----------------------------------------------------------------------------------------
      Geography in New York                             Total population Median year unit bui
     -----------------------------------------------------------------------------------------
