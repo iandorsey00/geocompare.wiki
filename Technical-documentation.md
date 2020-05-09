@@ -72,11 +72,11 @@ n = get_n(args.n)
 Then, constrain the output list of data instances with list splices. For example:
 
 ```
-for sl in sls[:n]:
-    print(sl_print_row(sl))
+for ev in evs[:n]:
+    print(ev_print_row(ev))
 ```
 
-Above, sls contains the final list of `DemographicProfile` instances for superlatives.
+Above, `evs` contains the final list of `DemographicProfile` instances for extreme values. ("Extreme values" is used to refer to highest and lowest values.)
 
 #### Data display methods
 
@@ -84,7 +84,7 @@ Above, sls contains the final list of `DemographicProfile` instances for superla
 |-----------|---------|
 | GeoVectors | `compare_geovectors` |
 | `DemographicProfiles` | `get_dp` |
-| Superlatives & Antisuperlatives | `superlatives` |
+| Highest and lowest values (extreme values) | `extreme_values` |
 
 #### Typical algorithm for data display
 
@@ -124,7 +124,7 @@ Other than that, the Python built-in functions [`filter`](https://docs.python.or
 
 ##### Displaying the data
 
-geodata currently uses print helper functions (like `sl_print_line`) for display rows of data while iterating through lists of data instances.
+geodata currently uses print helper functions (like `ev_print_line`) for display rows of data while iterating through lists of data instances.
 
 ### Database.py
 
