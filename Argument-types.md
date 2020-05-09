@@ -2,8 +2,8 @@
 Mandatory arguments of:
 
 ```
-geodata sl    # Superlatives
-geodata asl   # Antisuperlatives
+geodata hv    # Highest values
+geodata lv    # Lowest values
 geodata tocsv # To CSV
 ```
 
@@ -22,7 +22,7 @@ with a bachelor's degree or higher, you want a component. If you want a ratio or
 percentage (such as the *percent* of people over age 25 with a bachelor's degree
 or higher), you want a compound.
 
-Components are represented in superlatives and antisuperlatives by the `c`
+Components are represented in highest and lowest values by the `c`
 `DATA_TYPE`, and compounds are represented by the `cc` `DATA_TYPE`. A list of
 valid `comp`s and their `DATA_TYPE`s are below:
 
@@ -70,8 +70,8 @@ Optional arguments of:
 
     geodata view gv  # GeoVectors
     geodata view gva # GeoVectors [appearance mode]
-    geodata view sl  # Superlatives
-    geodata view asl # Antisuperlatives
+    geodata view hv  # Highest values
+    geodata view lv  # Lowest values
 
 Syntax:
 
@@ -109,7 +109,7 @@ Bureau*.
 
 A `context` specifies what geographies to work with. When comparing
 `GeoVector`s, it specifies what geographies the target `GeoVectors` should be
-compared against. When working with superlatives or antisuperlatives,
+compared against. When working with highest or lowest values,
 it specifies what geographies should be ranked.
 
 ### Universes
@@ -204,8 +204,8 @@ Optional arguments of:
 
     geodata view gv  # GeoVectors
     geodata view gva # GeoVectors [appearance mode]
-    geodata view sl  # Superlatives
-    geodata view asl # Antisuperlatives
+    geodata view hv  # Highest values
+    geodata view lv  # Lowest values
 
 ---
 
@@ -228,8 +228,8 @@ Optional arguments of:
 
     geodata view gv  # GeoVectors
     geodata view gva # GeoVectors [appearance mode]
-    geodata view sl  # Superlatives
-    geodata view asl # Antisuperlatives
+    geodata view hv  # Highest values
+    geodata view lv  # Lowest values
     geodata search   # Search
 
 *Note: `view` above can be abbreviated as `v`*
