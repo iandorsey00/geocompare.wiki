@@ -193,12 +193,36 @@ future version of geodata. A work around for this issue is to use
 [Quickfacts](https://www.census.gov/quickfacts/fact/table/US/PST045219) or
 [data.census.gov](https://data.census.gov/cedsci/) to find the string.
 
-## `pop_filter`s (population filters)
+## `filter`s
 
 Usage:
 
-    -p POP_FILTER
-    --pop_filter POP_FILTER
+```
+-f FILTER
+--filter FILTER
+```
+
+Syntax:
+
+```
+criterium_1[+criterium_2[+...]]]
+```
+
+Syntax for `criteria`:
+
+```
+comp:operator:value[:data_type]
+```
+
+Choices for `operator`:
+
+| Operator | Meaning |
+|----------|---------|
+| `gt` | Greater than (`>`) |
+| `gteq` | Greater than or equal to (`>=`) |
+| `eq` | Equal to (`==`) |
+| `lteq` | Less than or equal to (`<=`) |
+| `lt` | Less than (`<`) |
 
 Optional arguments of:
 
@@ -209,15 +233,51 @@ Optional arguments of:
 
 ---
 
-Sometimes, we're only interested in places with a population over a certain
-threshold, say 50,000. To filter for places with population of 50,000 or more,
-specify that for `POP_FILTER` above. For example:
+`filter`s allow the display of geographies that match only criteria specified. For example:
 
-    -p 50,000
-    -p 100000
+```
+$ python3 geodata view hv median_rooms -f population:gteq:100000+median_rent:lteq:1000 -c p+
+-----------------------------------------------------------------------------------------
+ Place                                             Total population         Median rooms
+-----------------------------------------------------------------------------------------
+ Olathe city, Kansas                                        135,986                  6.7
+ Overland Park city, Kansas                                 188,687                  6.4
+ Rochester city, Minnesota                                  113,913                  6.1
+ Broken Arrow city, Oklahoma                                107,500                  6.1
+ West Valley City city, Utah                                135,985                  6.0
+ Colorado Springs city, Colorado                            457,502                  5.9
+ Joliet city, Illinois                                      147,957                  5.9
+ Huntsville city, Alabama                                   193,663                  5.8
+ Sterling Heights city, Michigan                            132,470                  5.8
+ Omaha city, Nebraska                                       465,112                  5.8
+ Montgomery city, Alabama                                   200,156                  5.7
+ Clovis city, California                                    106,666                  5.7
+ Greeley city, Colorado                                     103,773                  5.7
+ Spring Hill CDP, Florida                                   107,855                  5.7
+ Elgin city, Illinois                                       113,023                  5.7
+-----------------------------------------------------------------------------------------
+```
 
-will filter for geographies with populations over 50,000 and 100,000,
-respectively.
+The output above is filtered by two `criteria`. If more than one `criteria` is needed, separate them a by a plus character `+`.
+
+Though most users won't need to specify a data type, it's possible to specify one after a third colon:
+
+```
+$ python3 geodata view hv population -f graduate_degree_or_higher:gteq:150,000:c -c p+
+--------------------------------------------------------------------
+ Place                                             Total population
+--------------------------------------------------------------------
+ New York city, New York                                  8,443,713
+ Los Angeles city, California                             3,959,657
+ Chicago city, Illinois                                   2,718,555
+ Houston city, Texas                                      2,295,982
+ San Diego city, California                               1,401,932
+ San Francisco city, California                             870,044
+ Washington city, District of Columbia                      684,498
+--------------------------------------------------------------------
+```
+
+As you can see, `value`s to be filtered by may have formatting like thousands separators or dollar signs. See [#Comps] for more information about how to specify data and [#Data types] for more information on how to specify data types.
 
 ### `N` (number of rows to be displayed)
 Usage:
