@@ -64,37 +64,41 @@ will most likely *not* result in a sum of 100 percent.
 
 Standard usage (`geodata view gv`):
 
-    usage: geodata view gv [-h] [-p POP_FILTER] [-c CONTEXT] [-n N] display_label
+```
+usage: geodata view gv [-h] [-f FILTER] [-c CONTEXT] [-n N] display_label
 
-    View GeoVectors nearest to a GeoVector.
+View GeoVectors nearest to a GeoVector.
 
-    positional arguments:
-      display_label         the exact place name
+positional arguments:
+  display_label         the exact place name
 
-    optional arguments:
-      -h, --help            show this help message and exit
-      -p POP_FILTER, --pop_filter POP_FILTER
-                            filter by population
-      -c CONTEXT, --context CONTEXT
-                            state to compare with
-      -n N                  number of rows to display
+optional arguments:
+  -h, --help            show this help message and exit
+  -f FILTER, --filter FILTER
+                        filter by criteria
+  -c CONTEXT, --context CONTEXT
+                        geographies to compare with
+  -n N                  number of rows to display
+```
 
 Usage for appearance mode (`geodata view gva`):
 
-    usage: geodata view gva [-h] [-p POP_FILTER] [-c CONTEXT] [-n N] display_label
+```
+usage: geodata view gva [-h] [-f FILTER] [-c CONTEXT] [-n N] display_label
 
-    View GeoVectors nearest to a GeoVector [appearance mode]
+View GeoVectors nearest to a GeoVector [appearance mode]
 
-    positional arguments:
-      display_label         the exact place name
+positional arguments:
+  display_label         the exact place name
 
-    optional arguments:
-      -h, --help            show this help message and exit
-      -p POP_FILTER, --pop_filter POP_FILTER
-                            filter by population
-      -c CONTEXT, --context CONTEXT
-                            state to compare with
-      -n N                  number of rows to display
+optional arguments:
+  -h, --help            show this help message and exit
+  -f FILTER, --filter FILTER
+                        filter by criteria
+  -c CONTEXT, --context CONTEXT
+                        geographies to compare with
+  -n N                  number of rows to display
+```
 
 *Note: `view` above can be abbreviated as `v`*
 
@@ -105,7 +109,7 @@ For information about `pop_filter`s, `context`s, and `display_label`s, see
 
 Some examples of usage:
 
-    $ python3 geodata v gv "Cupertino city, California" -p 20000 -c ny:nassau
+    $ python3 geodata v gv "Cupertino city, California" -f population:gteq:20000 -c ny:nassau
     The most demographically similar geographies are:
 
     ---------------------------------------------------------------------------------------------------------
@@ -242,7 +246,7 @@ The aim of appearance mode is to calculate how similar two areas appear.
 Usage for highest values:
 
 ```
-usage: geodata view hv [-h] [-d DATA_TYPE] [-p POP_FILTER] [-c CONTEXT] [-n N]
+usage: geodata view hv [-h] [-d DATA_TYPE] [-f FILTER] [-c CONTEXT] [-n N]
                        comp
 
 View places that rank highest with regard to a certain characteristic.
@@ -254,8 +258,8 @@ optional arguments:
   -h, --help            show this help message and exit
   -d DATA_TYPE, --data_type DATA_TYPE
                         c: component; cc: compound
-  -p POP_FILTER, --pop_filter POP_FILTER
-                        filter by population
+  -f FILTER, --filter FILTER
+                        filter by criteria
   -c CONTEXT, --context CONTEXT
                         group of geographies to display
   -n N                  number of rows to display
@@ -264,7 +268,7 @@ optional arguments:
 Usage for lowest values:
 
 ```
-usage: geodata view lv [-h] [-d DATA_TYPE] [-p POP_FILTER] [-c CONTEXT] [-n N]
+usage: geodata view lv [-h] [-d DATA_TYPE] [-f FILTER] [-c CONTEXT] [-n N]
                        comp
 
 View places that rank lowest with regard to a certain characteristic.
@@ -276,8 +280,8 @@ optional arguments:
   -h, --help            show this help message and exit
   -d DATA_TYPE, --data_type DATA_TYPE
                         c: component; cc: compound
-  -p POP_FILTER, --pop_filter POP_FILTER
-                        filter by population
+  -f FILTER, --filter FILTER
+                        filter by criteria
   -c CONTEXT, --context CONTEXT
                         group of geographies to display
   -n N                  number of rows to display
@@ -285,14 +289,14 @@ optional arguments:
 
 *Note: `view` above can be abbreviated as `v`*
 
-For information about `pop_filter`s and `context`s, see *Argument types*.
+For information about `filter`s and `context`s, see *Argument types*.
 
 ---
 
 Highest and lowest values allow you to get the geographies with the
 highest or lowest values of a certain demographic characteristic. For example:
 
-    $ python3 geodata v hv per_capita_income -p 50000 -c p+
+    $ python3 geodata v hv per_capita_income -f population:gteq:50000 -c p+
     -----------------------------------------------------------------------------------------
      Place                                             Total population    Per capita income
     -----------------------------------------------------------------------------------------
@@ -350,7 +354,7 @@ See below for an example of use with a `context` (see *Argument types*).
 ## CSV files (`tocsv`)
 
 ```
-usage: geodata tocsv [-h] [-p POP_FILTER] [-c CONTEXT] [-n N] comps
+usage: geodata tocsv [-h] [-f FILTER] [-c CONTEXT] [-n N] comps
 
 Output data in CSV format
 
@@ -359,8 +363,8 @@ positional arguments:
 
 optional arguments:
   -h, --help            show this help message and exit
-  -p POP_FILTER, --pop_filter POP_FILTER
-                        filter by population
+  -f FILTER, --filter FILTER
+                        filter by criteria
   -c CONTEXT, --context CONTEXT
                         group of geographies
   -n N                  number of rows to display
@@ -369,7 +373,7 @@ optional arguments:
 Usage examples:
 
 ```
-python3 geodata tocsv "population :income :housing" -c places+ -p 100,000 > ../../Users/User/Desktop/out.csv
+python3 geodata tocsv "population :income :housing" -c places+ -f population:gteq:100,000 > ../../Users/User/Desktop/out.csv
 python3 geodata tocsv "population :race" -c cb+ > ~/out.csv
 ```
 
