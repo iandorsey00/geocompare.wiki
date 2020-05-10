@@ -109,28 +109,30 @@ For information about `pop_filter`s, `context`s, and `display_label`s, see
 
 Some examples of usage:
 
-    $ python3 geodata v gv "Cupertino city, California" -f population:gteq:20000 -c ny:nassau
-    The most demographically similar geographies are:
+```
+$ python3 geodata v gv "Cupertino city, California" -c ny:nassau
+The most demographically similar geographies are:
 
-    ---------------------------------------------------------------------------------------------------------
-     Geography                                County               PDN PCI WHT BLK ASN HPL BDH GDH  Distance
-    ---------------------------------------------------------------------------------------------------------
-     Garden City village, New York            Nassau County        100 100  52  51  44  51  79  90  15.11
-     Plainview CDP, New York                  Nassau County        100  91  49  30  56  51  73  83  16.43
-     Rockville Centre village, New York       Nassau County        100  92  51  56  37  54  71  82  20.09
-     Long Beach city, New York                Nassau County        100  80  50  57  46  55  66  74  28.04
-     North Bellmore CDP, New York             Nassau County        100  77  52  50  52  53  65  72  30.13
-     Massapequa CDP, New York                 Nassau County        100  79  53  27  24  51  64  67  32.52
-     Oceanside CDP, New York                  Nassau County        100  75  53  50  32  54  65  70  33.74
-     East Meadow CDP, New York                Nassau County        100  68  43  57  55  56  60  65  38.91
-     West Hempstead CDP, New York             Nassau County        100  67  41  63  51  60  61  66  39.78
-     Glen Cove city, New York                 Nassau County        100  67  39  59  51  63  60  65  39.93
-     Hicksville CDP, New York                 Nassau County        100  67  38  52  62  55  59  60  40.37
-     Levittown CDP, New York                  Nassau County        100  68  50  50  52  57  57  60  40.77
-     Valley Stream village, New York          Nassau County        100  65  25  82  56  60  60  64  42.43
-     Baldwin CDP, New York                    Nassau County        100  64  29  93  49  62  60  61  45.13
-     Franklin Square CDP, New York            Nassau County        100  61  43  51  54  60  57  58  46.45
-    ---------------------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------
+ Geography                                County               PDN PCI WHT BLK ASN HPL BDH GDH  Distance
+---------------------------------------------------------------------------------------------------------
+ Jericho CDP, New York                    Nassau County        100 100  38  50  66  39  76  86  10.78
+ Roslyn Harbor village, New York          Nassau County        100 100  52  26  54  46  78 100  11.88
+ Flower Hill village, New York            Nassau County        100 100  48  34  58  52  79  86  11.92
+ East Hills village, New York             Nassau County        100 100  52  26  53  50  81  98  11.99
+ Thomaston village, New York              Nassau County        100  93  41  50  65  40  75  93  12.11
+ Russell Gardens village, New York        Nassau County        100 100  46   0  61  50  78  99  12.37
+ Muttontown village, New York             Nassau County        100 100  43  54  61  25  77  93  12.44
+ North Hills village, New York            Nassau County        100 100  42  52  64  20  75  94  12.48
+ East Williston village, New York         Nassau County        100 100  51  37  53  52  76  90  12.5
+ Roslyn village, New York                 Nassau County        100 100  50  23  55  52  75  88  12.59
+ Lake Success village, New York           Nassau County        100 100  29  57  71  50  70  80  12.71
+ Syosset CDP, New York                    Nassau County        100  96  42  23  63  51  73  82  12.78
+ Sands Point village, New York            Nassau County        100 100  52  51  53  51  81  98  12.81
+ Manhasset Hills CDP, New York            Nassau County        100  91  27  52  74  53  73  85  13.1
+ Kensington village, New York             Nassau County        100 100  51  10  56  33  78 100  13.21
+---------------------------------------------------------------------------------------------------------
+```
 
     $ python3 geodata v gva "Sunnyvale city, California" -c counties+nj
     The most demographically similar geographies are:
