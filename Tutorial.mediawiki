@@ -92,9 +92,9 @@ Let's say we don't mind what number of rooms there are in whole state, and we wa
   Hamilton County, Indiana                                   316,095                  7.1
  -----------------------------------------------------------------------------------------
 
-Some of these counties aren't very large though. There is an optional argument <code>-p</code> which allows us to search through counties with larger population. That argument specifies what's called a [[Argument types#pop_filters population filters|population filter]]. For example, <code>-p 1,000,000</code> will only display geographies with populations over 1,000,000.
+Some of these counties aren't very large though. There is an optional argument <code>-p</code> which allows us to search through counties with larger population. That argument specifies what's called a [[Argument types#filter|population filter]]. For example, <code>-f population:gteq:1,000,000</code> will only display geographies with populations over 1,000,000.
 
- $ python3 geodata view hv median_rooms -c counties+ -p 1,000,000
+ $ python3 geodata view hv median_rooms -c counties+ -f population:gteq:1,000,000
  -----------------------------------------------------------------------------------------
   County                                            Total population         Median rooms
  -----------------------------------------------------------------------------------------
