@@ -35,7 +35,7 @@ $ python3 geodata v dp "San Francisco city, California"
    Race
      White alone                             406,538           46.7% 
        Not Hispanic or Latino                353,670           40.6% 
-     Black alone                              45,402            5.2% 
+     Black or African American alone          45,402            5.2% 
      Asian alone                             297,667           34.2% 
      Other                                   120,437           13.8% 
    Hispanic or Latino (of any race)
@@ -355,10 +355,12 @@ See below for an example of use with a `context` (see *Argument types*).
 
 ## CSV files (`tocsv`)
 
-```
-usage: geodata tocsv [-h] [-f FILTER] [-c CONTEXT] [-n N] comps
+### Rows
 
-Output data in CSV format
+```
+usage: geodata tocsv rows [-h] [-f FILTER] [-c CONTEXT] [-n N] comps
+
+Output data rows in CSV format
 
 positional arguments:
   comps                 components or compounds to output
@@ -375,14 +377,14 @@ optional arguments:
 Usage examples:
 
 ```
-python3 geodata tocsv "population :income :housing" -c places+ -f population:gteq:100,000 > ../../Users/User/Desktop/out.csv
-python3 geodata tocsv "population :race" -c cb+ > ~/out.csv
+python3 geodata tocsv rows "population :income :housing" -c places+ -f population:gteq:100,000 > ../../Users/User/Desktop/out.csv
+python3 geodata tocsv rows "population :race" -c cb+ > ~/out.csv
 ```
 
 *Note: `tocsv` above can be aliased to `t`*
 
 If you want to compare a very large number of geographies or want to perform
-complex operations on data using spreadsheet software, use `tocsv`.
+complex operations on data using spreadsheet software, use Rows.
 
 For the `comps` argument, you can specify one or more `comps` (data columns to
 output). If you specify more than one, enclose them in quotes and seperate them
@@ -391,6 +393,28 @@ for multiple comps. See *Comps – Components and compounds* in *Argument types*
 
 In most cases, the output of this command is redirected to a file with `>`. See
 the examples above.
+
+### Converting `DemographicProfiles` to CSV files
+
+```
+usage: geodata tocsv dp [-h] display_label
+
+Output a DemographicProfile in CSV format
+
+positional arguments:
+  display_label  the exact place name
+
+optional arguments:
+  -h, --help     show this help message and exit
+```
+
+Usage example:
+
+```
+$ geodata tocsv dp "New York city, New York" >> ~/newyork.csv
+```
+
+If you need to save or edit a `DemographicProfile` (or perhaps translate or compare two of them), try `tocsv dp`.
 
 ## Search (for display labels)
 
