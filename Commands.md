@@ -414,6 +414,8 @@ Usage example:
 $ geodata tocsv dp "New York city, New York" >> ~/newyork.csv
 ```
 
+*Note: `tocsv` above can be aliased to `t`*
+
 If you need to save or edit a `DemographicProfile` (or perhaps translate or compare two of them), try `tocsv dp`.
 
 ## Search (for display labels)
