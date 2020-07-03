@@ -1,5 +1,10 @@
 Please contact me if you are having difficulties setting up geodata.
 
+## Supported platforms
+
+* Windows Subsystem for Linux
+* Linux
+
 ## Dependencies
 
 * [pandas](https://pandas.pydata.org/)
