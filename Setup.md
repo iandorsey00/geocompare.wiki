@@ -30,7 +30,7 @@ This program doesn't include the required data files because they are too large.
    $ mkdir bin
    ```
 
-3. The 2018 ACS summary file for all summary levels except tracts and block
+3. Download the 2018 ACS summary file for all summary levels except tracts and block
    groups*, available
    [here from the U.S. Census Bureau](https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_entire_sf/All_Geographies_Not_Tracts_Block_Groups.zip)
    (6.5 GB). After extracting all folders and subfolders, move all
