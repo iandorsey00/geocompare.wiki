@@ -353,6 +353,79 @@ See below for an example of use with a `context` (see *Argument types*).
      West Hampton Dunes village, New York                            69                 1989
     -----------------------------------------------------------------------------------------
 
+### Closest geographies
+
+```
+usage: geodata view cg [-h] [-f FILTER] [-c CONTEXT] [-n N] display_label
+
+View geographies that are closest to the one specified by display_label
+
+positional arguments:
+  display_label         the exact place name
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -f FILTER, --filter FILTER
+                        filter by criteria
+  -c CONTEXT, --context CONTEXT
+                        group of geographies to display
+  -n N                  number of rows to display
+```
+
+geodata uses latitude and longitude data as well as [geopy](https://github.com/geopy/geopy) for finding the distance between geographies.
+
+Let's say you wanted to find the closest *places* to the financial district in San Francisco:
+
+```
+$ python3 geodata view cg "ZCTA5 94104" -c p+
+--------------------------------------------------------------------
+ Place                                                Distance (mi)
+--------------------------------------------------------------------
+ Emeryville city, California                                    6.4
+ Sausalito city, California                                     6.7
+ Belvedere city, California                                     6.8
+ Tiburon town, California                                       7.4
+ Berkeley city, California                                      7.7
+ Brisbane city, California                                      8.0
+ Broadmoor CDP, California                                      8.1
+ Marin City CDP, California                                     8.2
+ Albany city, California                                        8.2
+ Daly City city, California                                     8.3
+ Colma town, California                                         8.4
+ Alameda city, California                                       8.5
+ Strawberry CDP (Marin County), California                      9.0
+ South San Francisco city, California                           9.5
+ Tamalpais-Homestead Valley CDP, California                     9.6
+--------------------------------------------------------------------
+```
+
+As you can see, contexts or filters can be specified to find the closest locations meeting certain criteria. See *Argument types*.
+
+### Distances
+
+Find the distances between two geographies simply by enclosing their `display_label`s in quotation marks. This function also uses latitude and longitude coordinates as well as [geopy](https://github.com/geopy/geopy).
+
+```
+usage: geodata view d [-h] [-k] display_label_1 display_label_2
+
+Get the distance between two places
+
+positional arguments:
+  display_label_1   Get the distance between this display label and...
+  display_label_2   ...this one.
+
+optional arguments:
+  -h, --help        show this help message and exit
+  -k, --kilometers  Display result in kilometers.
+```
+
+The following example uses `-k` to display the result in kilometers.
+
+```
+$ python3 geodata view d -k "Los Angeles city, California" "San Francisco city, California"
+585.874889559756
+```
+
 ## CSV files (`tocsv`)
 
 ### Rows
