@@ -1,4 +1,4 @@
-The data products used by each command are available once they they have been serialized by [pickle](https://docs.python.org/3/library/pickle.html) to `/bin/default.geodata`.
+The data products used by each command are available once they they have been serialized by [pickle](https://docs.python.org/3/library/pickle.html) to `/bin/default.geodata`. pickle is seems to slow geodata down considerably; perhaps JSON serialization would substantially improve performance.
 
 ## `DemographicProfiles`
 
