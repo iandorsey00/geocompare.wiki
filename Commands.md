@@ -102,7 +102,7 @@ optional arguments:
 
 *Note: `view` above can be abbreviated as `v`*
 
-For information about `pop_filter`s, `context`s, and `display_label`s, see
+For information about `filter`s, `context`s, and `display_label`s, see
 [[Argument types]].
 
 ---
@@ -372,6 +372,13 @@ optional arguments:
   -n N                  number of rows to display
 ```
 
+*Note: `view` above can be abbreviated as `v`*
+
+For information about `filter`s, `context`s, and `display_label`s, see
+[[Argument types]].
+
+---
+
 geodata uses latitude and longitude data as well as [geopy](https://github.com/geopy/geopy) for finding the distance between geographies.
 
 Let's say you wanted to find the closest *places* to the financial district in San Francisco:
@@ -403,8 +410,6 @@ As you can see, contexts or filters can be specified to find the closest locatio
 
 ### Distances
 
-Find the distances between two geographies simply by enclosing their `display_label`s in quotation marks. This function also uses latitude and longitude coordinates as well as [geopy](https://github.com/geopy/geopy).
-
 ```
 usage: geodata view d [-h] [-k] display_label_1 display_label_2
 
@@ -418,6 +423,14 @@ optional arguments:
   -h, --help        show this help message and exit
   -k, --kilometers  Display result in kilometers.
 ```
+
+*Note: `view` above can be abbreviated as `v`*
+
+For information about `display_label`s, see [[Argument types]].
+
+---
+
+Find the distances between two geographies simply by enclosing their `display_label`s in quotation marks. This function also uses latitude and longitude coordinates as well as [geopy](https://github.com/geopy/geopy).
 
 The following example uses `-k` to display the result in kilometers.
 
