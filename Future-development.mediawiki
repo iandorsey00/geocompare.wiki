@@ -1,4 +1,5 @@
 == Next steps for development ==
 
+* JSON serialization for `DemographicProfile` objects
 * Performance improvements?
 * Modularization?
