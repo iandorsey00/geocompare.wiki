@@ -1,4 +1,4 @@
-The data products used by each command are available once they they have been serialized by [pickle](https://docs.python.org/3/library/pickle.html) to `/bin/default.geodata`. pickle is seems to slow geodata down considerably; perhaps JSON serialization would substantially improve performance.
+The data products used by each command are available once they they have been serialized by [pickle](https://docs.python.org/3/library/pickle.html) to `/bin/default.geodata`. pickle seems to slow geodata down considerably; perhaps JSON serialization would substantially improve performance.
 
 ## `DemographicProfiles`
 
@@ -57,7 +57,7 @@ $ python geodata/cli.py v dp "San Francisco city, California"
 
 Note that the percentages within the race subcategory might not add up to
 exactly 100 percent due to rounding. Also, because Hispanic or Latino origin
-is considered a seperate category from race, adding them to race categories
+is considered a separate category from race, adding them to race categories
 will most likely *not* result in a sum of 100 percent.
 
 ### `GeoVector`s
@@ -177,7 +177,7 @@ For appearance mode, there is one column header not displayed above:
 
 * `MYS` – The score for the `median_year_structure_built` component
 
-`GeoVector`s model places as multidimensional vectors with their components
+`GeoVector`s model geographies as multidimensional vectors with their components
 being scores of 0 to 100. Each component represents a demographic characteristic
 of a place, and the conversion of each component's raw information to its score
 involves the median and standard deviation for that component. Most often, 0 is
@@ -328,7 +328,7 @@ are only available as one or the other. In most cases, users will not need
 to specify a `DATA_TYPE`. By default, compounds are used, unless there isn't for
 the `comp` entered, in which case a component will be used.
 
-See *Comps – Components and compounds* in *Argument types*.
+See [Argument types#Comps](Argument-types#comps--components-compounds-and-their-categories).
 
 See below for an example of use with a `context` (see *Argument types*).
 
@@ -475,7 +475,7 @@ complex operations on data using spreadsheet software, use Rows.
 For the `comps` argument, you can specify one or more `comps` (data columns to
 output). If you specify more than one, enclose them in quotes and seperate them
 with spaces, as in the example above. You can also use a category as shorthand
-for multiple comps. See *Comps – Components and compounds* in *Argument types*.
+for multiple comps. See [Argument types#Comps](Argument-types#comps--components-compounds-and-their-categories).
 
 In most cases, the output of this command is redirected to a file with `>`. See
 the examples above.
