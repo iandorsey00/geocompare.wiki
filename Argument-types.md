@@ -188,10 +188,7 @@ A more formal syntax description would be:
     PLACE_NAME GEOGRAPHY_TYPE, FULLY_EXPANDED_STATE_NAME
 
 Use the exact `display_label` to specify the target geography for
-`DemographicProfiles` and `GeoVectors`. Searching will be supported in a
-future version of geodata. A work around for this issue is to use
-[Quickfacts](https://www.census.gov/quickfacts/fact/table/US/PST045219) or
-[data.census.gov](https://data.census.gov/cedsci/) to find the string.
+`DemographicProfiles` and `GeoVectors`. If you do not know the `display_label` of your geography, use the [`search`](Commands#search) command.
 
 ## `filter`s
 
@@ -208,7 +205,7 @@ Syntax:
 criterium_1[+criterium_2[+...]]]
 ```
 
-Syntax for `criteria`:
+Syntax for `criterium_*N*`:
 
 ```
 comp:operator:value[:data_type]
