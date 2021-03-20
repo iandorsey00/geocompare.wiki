@@ -63,6 +63,6 @@ Currently, geodata supports the following summary level codes.
 | `860` | ZCTA (zip code tabulation area, five digits) |
 
 **Universe**
-1. A part of a _context_ that specifies the type of geographies to display. See [[Argument types#context]].
+1. A part of a _context_ that specifies the type of geographies to display. See [[Argument types#contexts]].
 
 2. For a particular table, the demographic class that all line number belong to. For example, the universe of many tables is the total population.
