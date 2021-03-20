@@ -11,11 +11,11 @@ Currently, this project supports places and counties in the United States.
 ## Sections
 
 * [Goals](wiki/Goals) of geodata
-* [Setup]
-* [Tutorial]
-* [Argument types]
-* [Commands]
-* [Technical documentation]
-* [Glossary]
-* [About the U.S. Census Bureau]
-* [Future development]
+* [Setup](wiki/Setup)
+* [Tutorial](wiki/Tutorial)
+* [Argument types](wiki/Argument-types)
+* [Commands](wiki/Commands)
+* [Technical documentation](wiki/Technical-documentation)
+* [Glossary](wiki/Glossary)
+* [About the U.S. Census Bureau](wiki/About-the-U.S.-Census-Bureau)
+* [Future development](wiki/Future-development)
