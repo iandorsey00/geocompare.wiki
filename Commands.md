@@ -22,7 +22,7 @@ View a standarized demographic profile for any place in the United States. For
 example:
 
 ```
-$ python3 geodata v dp "San Francisco city, California"
+$ python geodata/cli.py v dp "San Francisco city, California"
 ---------------------------------------------------------------------
  San Francisco city, California
  San Francisco County
@@ -110,7 +110,7 @@ For information about `filter`s, `context`s, and `display_label`s, see
 Some examples of usage:
 
 ```
-$ python3 geodata v gv "Cupertino city, California" -c ny:nassau
+$ python geodata/cli.py v gv "Cupertino city, California" -c ny:nassau
 The most demographically similar geographies are:
 
 ---------------------------------------------------------------------------------------------------------
@@ -134,7 +134,7 @@ The most demographically similar geographies are:
 ---------------------------------------------------------------------------------------------------------
 ```
 
-    $ python3 geodata v gva "Sunnyvale city, California" -c counties+nj
+    $ python geodata/cli.py v gva "Sunnyvale city, California" -c counties+nj
     The most demographically similar geographies are:
 
     -------------------------------------------------------------------------------------
@@ -298,7 +298,7 @@ For information about `filter`s and `context`s, see *Argument types*.
 Highest and lowest values allow you to get the geographies with the
 highest or lowest values of a certain demographic characteristic. For example:
 
-    $ python3 geodata v hv per_capita_income -f population:gteq:50000 -c p+
+    $ python geodata/cli.py v hv per_capita_income -f population:gteq:50000 -c p+
     -----------------------------------------------------------------------------------------
      Place                                             Total population    Per capita income
     -----------------------------------------------------------------------------------------
@@ -332,7 +332,7 @@ See *Comps – Components and compounds* in *Argument types*.
 
 See below for an example of use with a `context` (see *Argument types*).
 
-    $ python3 geodata view hv median_year_structure_built -c ny
+    $ python geodata/cli.py view hv median_year_structure_built -c ny
     -----------------------------------------------------------------------------------------
      Geography in New York                             Total population Median year unit bui
     -----------------------------------------------------------------------------------------
@@ -384,7 +384,7 @@ geodata uses latitude and longitude data as well as [geopy](https://github.com/g
 Let's say you wanted to find the closest *places* to the financial district in San Francisco:
 
 ```
-$ python3 geodata view cg "ZCTA5 94104" -c p+
+$ python geodata/cli.py view cg "ZCTA5 94104" -c p+
 --------------------------------------------------------------------
  Place                                                Distance (mi)
 --------------------------------------------------------------------
@@ -435,7 +435,7 @@ Find the distances between two geographies simply by enclosing their `display_la
 The following example uses `-k` to display the result in kilometers.
 
 ```
-$ python3 geodata view d -k "Los Angeles city, California" "San Francisco city, California"
+$ python geodata/cli.py view d -k "Los Angeles city, California" "San Francisco city, California"
 585.874889559756
 ```
 
@@ -463,8 +463,8 @@ optional arguments:
 Usage examples:
 
 ```
-python3 geodata tocsv rows "population :income :housing" -c places+ -f population:gteq:100,000 > ../../Users/User/Desktop/out.csv
-python3 geodata tocsv rows "population :race" -c cb+ > ~/out.csv
+$ python geodata/cli.py tocsv rows "population :income :housing" -c places+ -f population:gteq:100,000 > ../../Users/User/Desktop/out.csv
+$ python geodata/cli.py tocsv rows "population :race" -c cb+ > ~/out.csv
 ```
 
 *Note: `tocsv` above can be aliased to `t`*
@@ -497,7 +497,7 @@ optional arguments:
 Usage example:
 
 ```
-$ geodata tocsv dp "New York city, New York" >> ~/newyork.csv
+$ python geodata/cli.py tocsv dp "New York city, New York" >> ~/newyork.csv
 ```
 
 *Note: `tocsv` above can be aliased to `t`*
@@ -526,7 +526,7 @@ If you need to save or edit a `DemographicProfile` (or perhaps translate or comp
 Search through display labels. If there is more than one word in your search
 term, enclose `query` in quotation marks. For example:
 
-    $ python3 geodata search "San Jose" -n 10
+    $ python geodata/cli.py search "San Jose" -n 10
     --------------------------------------------------------------------
      Search results                                    Total population
     --------------------------------------------------------------------
