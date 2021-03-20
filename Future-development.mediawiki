@@ -1,5 +1,4 @@
 == Next steps for development ==
 
 * JSON serialization for <code>DemographicProfile</code> objects
-* Performance improvements?
-* Modularization?
+* Addition of more features to the GUI
