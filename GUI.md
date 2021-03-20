@@ -18,4 +18,4 @@ The `DemographicProfile` window displays data about a specific geography. You ca
 
 ### Features to be added in the future
 
-* More control over what extreme values, closest geographies, and GeoVectors are displayed after clicking on HV, LV, Closest geographies, and Closest GeoVectors buttons within the windows.
+* More control over what extreme values, closest geographies, and GeoVectors are displayed after clicking on HV, LV, Show closest geographies, and Show GeoVectors buttons within the windows.
