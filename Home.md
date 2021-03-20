@@ -10,7 +10,7 @@ Currently, this project supports places and counties in the United States.
 
 ## Sections
 
-* [Goals] of geodata
+* [Goals](wiki/Goals) of geodata
 * [Setup]
 * [Tutorial]
 * [Argument types]
