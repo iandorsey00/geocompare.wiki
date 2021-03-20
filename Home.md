@@ -10,12 +10,12 @@ Currently, this project supports places and counties in the United States.
 
 ## Sections
 
-* [Goals](/Goals) of geodata
-* [Setup](/Setup)
-* [Tutorial](/Tutorial)
-* [Argument types](/Argument_types)
-* [Commands](/Commands)
-* [Technical documentation](/Technical_documentation)
-* [Glossary](/Glossary)
+* [Goals] of geodata
+* [Setup]
+* [Tutorial]
+* [Argument types]
+* [Commands]
+* [Technical documentation]
+* [Glossary]
 * [About the U.S. Census Bureau]
 * [Future development]
