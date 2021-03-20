@@ -1,5 +1,7 @@
 ## Program structure
 
+** As of 2021-03-20, this documentation is slightly out of date, but still mostly accurate. With the introduction of a GUI, all command-line interface-specific code was moved to `cli.py`. Also, `__main__.py` was renamed `engine.py`, and that file is now used by `gui.py` and `cli.py` to obtain data for their specific purposes. **
+
 ```
 geodata
 |-- __main__.py
@@ -25,7 +27,7 @@ This file parses arguments (using the official Python library [`argparse`](https
 
 Data is contained in either `DemographicProfile` instances (see [DemographicProfile.py](#demographicprofilepy)) or `GeoVector` instances (see [GeoVector.py](#geovectorpy)).
 
-For there to be data display, the data products must first be created from the data files. In this file, the method that does this called `create_data_products(args)`. The database creation process is explained in [Data product creation](#data-product-creation).
+For there to be data displayed, the data products must first be created from the data files. In this file, the method that does this called `create_data_products(args)`. The database creation process is explained in [Data product creation](#data-product-creation).
 
 `load_data_products()` loads the [pickle](https://docs.python.org/3/library/pickle.html) for the data products.
 
