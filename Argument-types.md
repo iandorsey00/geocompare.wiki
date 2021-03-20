@@ -188,7 +188,7 @@ A more formal syntax description would be:
     PLACE_NAME GEOGRAPHY_TYPE, FULLY_EXPANDED_STATE_NAME
 
 Use the exact `display_label` to specify the target geography for
-`DemographicProfiles` and `GeoVectors`. If you do not know the `display_label` of your geography, use the [`search`](Commands#search) command.
+`DemographicProfiles` and `GeoVectors`. If you do not know the `display_label` of your geography, use the [`search`](Commands#search-for-display-labels) command.
 
 ## `filter`s
 
