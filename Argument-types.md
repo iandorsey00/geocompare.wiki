@@ -260,7 +260,7 @@ The output above is filtered by two `criteria`. If more than one `criteria` is n
 Though most users won't need to specify a data type, it's possible to specify one after a third colon:
 
 ```
-$ python3 geodata view hv population -f graduate_degree_or_higher:gteq:150,000:c -c p+
+$ python geodata/cli.py view hv population -f graduate_degree_or_higher:gteq:150,000:c -c p+
 --------------------------------------------------------------------
  Place                                             Total population
 --------------------------------------------------------------------
