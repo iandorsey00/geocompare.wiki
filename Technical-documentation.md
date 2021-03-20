@@ -25,7 +25,7 @@ This file parses arguments (using the official Python library [`argparse`](https
 
 Data is contained in either `DemographicProfile` instances (see [DemographicProfile.py](#demographicprofilepy)) or `GeoVector` instances (see [GeoVector.py](#geovectorpy)).
 
-For there to be data display, the data products must first be created from the data files. In this file, the method that does this called `create_data_products(args)`. The database creation process is explained in [#Database creation].
+For there to be data display, the data products must first be created from the data files. In this file, the method that does this called `create_data_products(args)`. The database creation process is explained in [Data product creation](#data-product-creation).
 
 `load_data_products()` loads the [pickle](https://docs.python.org/3/library/pickle.html) for the data products.
 
