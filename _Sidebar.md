@@ -4,6 +4,7 @@
 * [[Tutorial]]
 * [[Argument types]]
 * [[Commands]]
+* [[GUI]]
 * [[Technical documentation]]
 * [[About the U.S. Census Bureau]]
 * [[Glossary]]
