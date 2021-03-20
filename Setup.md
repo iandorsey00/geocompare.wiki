@@ -79,13 +79,13 @@ This program doesn't include the required data files because they are too large.
 
     * `bin/2019_Gaz_state_national.txt`
 
-    Though of the goals of geodata is rely on unmodified data files, the U.S.
+    Though one of the goals of geodata is to rely on unmodified data files, the U.S.
     Census Bureau currently does not have geographic information file for
     states. This being the case, I have no choice but to ship a custom gazetteer
     file with geodata.
 
 7. This project depends on [pandas](https://pandas.pydata.org/),
-   and [rapidfuzz](https://github.com/rhasspy/rapidfuzz). [rapidfuzz] also depends
+   and [rapidfuzz](https://github.com/rhasspy/rapidfuzz). rapidfuzz also depends
    on [pybind](https://github.com/pybind/pybind11). Install these first. One
    way to do so is by executing:
 
