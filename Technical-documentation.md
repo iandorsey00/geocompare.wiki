@@ -198,7 +198,7 @@ The class requires a `db_row` argument, which is provided in `Database.py` by ha
 
 `self.fcd` (formatted compounds) store compounds meant for printing.
 
-To the extent possible, the keys of the dictionary above are kept consistent. For more information about the keys, see [[Argument-types#comps--components-compounds-and-their-categories|Argument types#Comps]].
+To the extent possible, the keys of the dictionary above are kept consistent. For more information about the keys, see [[Argument-types#comps--components-compounds-and-their-categories]].
 
  Most of the remainder of the file is used for displaying representation of class instances.
 
