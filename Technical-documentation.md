@@ -358,7 +358,7 @@ slt = SummaryLevelTools()
 universe_sl, group_sl, group = slt.unpack_context(args.context)
 ```
 
-(`args.context` comes from command-line processing at the bottom of `__main__.py`.) See above for an explanation of `slt.unpack_context`. Conditionals can then be written to filter instances of `DemographicProfile` in order to display the needed data. See [[Argument types#contexts]] and [[#DemographicProfile.py]].
+(`args.context` comes from command-line processing at the bottom of `__main__.py`.) See above for an explanation of `slt.unpack_context`. Conditionals can then be written to filter instances of `DemographicProfile` in order to display the needed data. See [[Argument types#contexts]] and [DemographicProfile.py](#demographicprofilepy).
 
 ### Adding more data (line numbers) to geodata
 
