@@ -366,6 +366,6 @@ Of course, data products will need to be recreated once more data is added to ge
 
 In `Database.py`, add the table ID and line number to `self.line_numbers_dict`, near line 304. Search through [ACS_5yr_Seq_Table_Number_Lookup.csv](https://www2.census.gov/programs-surveys/acs/summary_file/2018/documentation/user_tools/ACS_5yr_Seq_Table_Number_Lookup.csv) for the needed sequence and line number.
 
-Look near line 581 in `Database.py`. Add the data identifier (format: SEQNUM_LINENUM, for example `B01003_1` to the `rows.append` statement. See [[#Database.py]].
+Look near line 581 in `Database.py`. Add the data identifier (format: SEQNUM_LINENUM, for example `B01003_1` to the `rows.append` statement. See [Database.py](#databasepy).
 
-Determine what key you would like to use for the data, then add it to the data dictionaries in `DemographicProfile.py`. If you'd like the data to appear in a `DemographicProfile`, add the relevant print statement to the bottom of that file. If you'd like that new comp to be involved in `GeoVector`, add the data in that file as well. See [[#DemographicProfile.py]] and [[#GeoVector.py]].
+Determine what key you would like to use for the data, then add it to the data dictionaries in `DemographicProfile.py`. If you'd like the data to appear in a `DemographicProfile`, add the relevant print statement to the bottom of that file. If you'd like that new comp to be involved in `GeoVector`, add the data in that file as well. See [DemographicProfile.py](#demographicprofilepy) and [GeoVector.py](#geovectorpy).
