@@ -128,7 +128,7 @@ geodata currently uses print helper functions (like `ev_print_line`) for display
 
 ### Database.py
 
-See [[#Data product creation]]
+See [[Data product creation|#Data-product-creation]]
 
 ## Data product creation
 
