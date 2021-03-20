@@ -15,3 +15,7 @@ On the bottom, there various options for displaying extreme values, that is the 
 ### Windows
 
 The `DemographicProfile` window displays data about a specific geography. You can click on the HV and LV buttons displayed next to the data to see extreme values for the whole country for that data type. On the bottom, you can click two buttons to see closest geographies and closest [GeoVectors](Commands#geovectors). In each of these windows, you can click DP for each geography to display its `DemographicProfile`.
+
+### Features to be added in the future
+
+* More control over what extreme values, closest geographies, and GeoVectors are displayed after clicking on HV, LV, Closest geographies, and Closest GeoVectors buttons within the windows.
