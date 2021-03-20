@@ -17,7 +17,7 @@ Note: Words in _italics_ appear as entries elsewhere in the glossary.
 
 **Data interface** – Classes that allow geodata to interact with Census data, located in the `datainterface` subpackage. The two current data interfaces are _`DemographicProfile`_ and _`GeoVector`_.
 
-**`DemographicProfile`** – The primary class used in geodata for representing geographies and storing demographic information. See [[Technical documentation#DemographicProfile.py]]
+**`DemographicProfile`** – The primary class used in geodata for representing geographies and storing demographic information. See [Technical documentation#DemographicProfile.py](Technical-documentation#demographicprofilepy)
 
 **Display label** – The name of the geography and the label the U.S. Census Bureau to describe a particular _GEOID_. For example, "Seattle city, Washington".
 
