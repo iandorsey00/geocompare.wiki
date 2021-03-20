@@ -190,7 +190,7 @@ The class requires a `db_row` argument, which is provided in `Database.py` by ha
 
 `self.rh` is a dictionary that stores row headers.
 
-`self.rc` (raw components) store raw data for components (see [[Argument-types#comps--components-compounds-and-their-categories|Argument types#Comps]] that comes straight from the database. It can be useful for sorting and filtering.
+`self.rc` (raw components) store raw data for components (see [[Argument types#Comps|Argument-types#comps--components-compounds-and-their-categories]] that comes straight from the database. It can be useful for sorting and filtering.
 
 `self.fc` (formatted components) store components meant for printing.
 
