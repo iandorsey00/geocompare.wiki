@@ -69,7 +69,7 @@ Though Morgan County, Utah has the largest number of median rooms in Utah, not a
 
 === Another way to search ===
 
-Let's say we don't mind what number of rooms there are in whole state, and we want to perform a localized search. In that case, a group is not needed. We could simply run
+Let's say we don't mind what number of rooms there are in whole state, and we don't need to perform a localized search. In that case, a group is not needed. We could simply run
 
  $ python geodata/cli.py view hv median_rooms -c counties+
  -----------------------------------------------------------------------------------------
