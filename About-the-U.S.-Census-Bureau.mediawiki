@@ -42,7 +42,7 @@ Other resources:
 A summary file is the collection data of data released by the census for a certain year. There used to be only decennial census that occurred once every ten years, but there are now American Community Surveys that take place every
 year. All summary files have data files and geography files.
 
-For American Community Surveys, data files are organized into estimate files and margin of error files. If you moved all 2018 ACS to your data directory, the files that start with <code>e</code> are estimate files; the files that start with <code>m</code> are margin of error files (currently, geodata doesn't scan margin of error files).
+For American Community Surveys, data files are organized into estimate files and margin of error files. If you moved all 2018 ACS files to your data directory, the files that start with <code>e</code> are estimate files; the files that start with <code>m</code> are margin of error files (currently, geodata doesn't scan margin of error files).
 
 Data files don't have geographic information in them; there is no column in the data files for the name of the geography. Data files only have <code>LOGRECNO</code> (logical record number) columns that points to a particular row in the geography files.
 
