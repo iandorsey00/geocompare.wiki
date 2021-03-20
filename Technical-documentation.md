@@ -55,31 +55,6 @@ dpi_instances = context_filter(dpi_instances, args.context, args.pop_filter)
 
 This gets us a list of `DemographicProfiles` filtered by context.
 
-##### `get_n`
-
-This function does processing for the optional argument `-n`, which determines the number of data rows to display.
-
-Specification:
-
-```
-get_n(args_n, default=15)
-```
-
-Normally, it's called like this:
-
-```
-n = get_n(args.n)
-```
-
-Then, constrain the output list of data instances with list splices. For example:
-
-```
-for ev in evs[:n]:
-    print(ev_print_row(ev))
-```
-
-Above, `evs` contains the final list of `DemographicProfile` instances for extreme values. ("Extreme values" is used to refer to highest and lowest values.)
-
 #### Data display methods
 
 | Data type | Command |
@@ -190,7 +165,9 @@ geodata's primary class for storing demographic data.
 
 The class requires a `db_row` argument, which is provided in `Database.py` by having `sqlite3.cursor` execute `SELECT * FROM geodata` after creation of the `geodata` table (see `Database.py`). If the instance represents a place (summary level `150`), the class also uses `CountyTools.py` (see below) to determine what county/ies the contain the place. The names of the county/ies are stored in the `self.counties_display` list.
 
-`self.rh` is a dictionary that stores row headers.
+`self.rh` (row headers) is a dictionary that stores row headers primarily for CLI display. It is equivalent to `self.inc * '_' + self.rl`. See below.
+* `self.rl` (row labels) is a dictionary that stores only the labels of each comp in human-readable format. For example: "Median household income" instead of `median_household_income`.
+* `self.ind` (indentation) is an integer specifying by how many spaces `self.rl` should be indented for CLI purposes.
 
 `self.rc` (raw components) store raw data for components (see [[Argument types#Comps|Argument-types#comps--components-compounds-and-their-categories]] that comes straight from the database. It can be useful for sorting and filtering.
 
@@ -202,7 +179,7 @@ The class requires a `db_row` argument, which is provided in `Database.py` by ha
 
 To the extent possible, the keys of the dictionary above are kept consistent. For more information about the keys, see [[Argument types#Comps|Argument-types#comps--components-compounds-and-their-categories]].
 
- Most of the remainder of the file is used for displaying representation of class instances.
+ Most of the remainder of the file is used for displaying representations of class instances.
 
 ### `GeoVector.py`
 
@@ -226,7 +203,7 @@ Note that the word "component" has multiple meanings in geodata. In the way it i
 
 `self.sd` (standard deviations) store standard deviations for each subcomponent.
 
-After these dictionaries are finished, the subcomponent scores are calculated, and their results are stores in `self.s`. For information regarding the calculation method for subcomponent scores, see [[Commands#the-geovector-score-calculation-method-in-detail]].
+After these dictionaries are finished, the subcomponent scores are calculated, and their results are stored in `self.s`. For information regarding the calculation method for subcomponent scores, see [[Commands#the-geovector-score-calculation-method-in-detail]].
 
 Key names are kept consistent to the extent possible between dictionaries listed above.
 
