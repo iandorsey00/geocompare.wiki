@@ -23,7 +23,7 @@ geodata
 
 ### engine.py
 
-This file contains high-level functions to process data. **Note that in cli.py (which contains code for geodata's command-line interface), `args` are passed directly to engine.py methods with `**vars(args)`. Because `args` contains a `func` keyword argument, most methods within engine.py specify a `**kwargs` parameter to absorb any extra keyword arguments. See [cli.py](#clipy) for more information.**
+This file contains high-level functions to process data. *Note that in cli.py (which contains code for geodata's command-line interface), `args` are passed directly to engine.py methods with `**vars(args)`. Because `args` contains a `func` keyword argument, most methods within engine.py specify a `**kwargs` parameter to absorb any extra keyword arguments. See [cli.py](#clipy) for more information.*
 
 Data is contained in either `DemographicProfile` instances (see [DemographicProfile.py](#demographicprofilepy)) or `GeoVector` instances (see [GeoVector.py](#geovectorpy)).
 
