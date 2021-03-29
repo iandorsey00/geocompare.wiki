@@ -508,6 +508,13 @@ For information about `display_label`s, see [[Argument types]].
 
 If you need to save or edit a `DemographicProfile` (or perhaps translate or compare two of them), try `tocsv dp`.
 
+### Known issues
+
+If you are using PowerShell, there are some problems with redirection using `>>` in the manner described above; the resulting CSV files doesn't display well in Microsoft Excel. A workaround is use a text editor to:
+
+1. Covert the file encoding to UTF-8.
+2. Delete blank lines.
+
 ## Search (for display labels)
 
     usage: geodata search [-h] [-n N] query
