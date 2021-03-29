@@ -4,7 +4,9 @@
 
 ```
 geodata
-|-- __main__.py
+|-- engine.py
+|-- cli.py
+|-- gui.py
 |-- database
     |-- Database.py
 |-- datainterface
@@ -21,13 +23,13 @@ geodata
     |-- SummaryLevelTools.py
 ```
 
-### `__main.py__`
+### engine.py
 
-This file parses arguments (using the official Python library [`argparse`](https://docs.python.org/3/library/argparse.html)) and contains high-level functions to display data.
+This file contains high-level functions to process data. **Note that in cli.py (which contains code for geodata's command-line interface), `args` are passed directly to engine.py methods with `**vars(args)`. Because `args` contains a `func` keyword argument, most methods within engine.py specify a `**kwargs` parameter to absorb any extra keyword arguments. See [cli.py](#clipy) for more information.**
 
 Data is contained in either `DemographicProfile` instances (see [DemographicProfile.py](#demographicprofilepy)) or `GeoVector` instances (see [GeoVector.py](#geovectorpy)).
 
-For there to be data displayed, the data products must first be created from the data files. In this file, the method that does this called `create_data_products(args)`. The database creation process is explained in [Data product creation](#data-product-creation).
+For there to be data displayed, the data products must first be created from the data files. In this file, the method that does this called `create_data_products(path)`. The database creation process is explained in [Data product creation](#data-product-creation).
 
 `load_data_products()` loads the [pickle](https://docs.python.org/3/library/pickle.html) for the data products.
 
@@ -42,22 +44,21 @@ This function does context filtering for `DemographicProfile` or `GeoVector` ins
 Specification:
 
 ```
-context_filter(input_instances, args_context, args_pop_filter, gv=False)
+context_filter(input_instances, context, geofilter, gv=False)
 ```
 
 For `DemographicProfiles`, it's most commonly used like this:
 
 ```
-d = initialize_database()
-dpi_instances = d['demographicprofiles']
-dpi_instances = context_filter(dpi_instances, args.context, args.pop_filter)
+dpi_instances = Engine.d['demographicprofiles']
+dpi_instances = context_filter(dpi_instances, context, geofilter)
 ```
 
 This gets us a list of `DemographicProfiles` filtered by context.
 
-#### Data display methods
+#### Methods for obtaining data
 
-| Data type | Command |
+| Data product | Method |
 |-----------|---------|
 | GeoVectors | `compare_geovectors` |
 | `DemographicProfiles` | `get_dp` |
@@ -71,22 +72,18 @@ geodata makes it easy to manipulate data instances for useful output. The genera
 * Filter the data
 * Display the data
 
-Command line arguments are obtained with [`argparse`](https://docs.python.org/3/library/argparse.html) and the `args` object. See bottom portion of file.
-
 ##### Loading data
 
 Most data display methods will use:
 
 ```
-d = initialize_database()
-data_instances = d[DATA_INTERFACE_TYPE]
+data_instances = Engine.d[DATA_INTERFACE_TYPE]
 ```
 
 For example:
 
 ```
-d = initialize_database()
-dpi_instances = d['demographicprofiles']
+dpi_instances = Engine.d['demographicprofiles']
 ```
 
 ##### Filtering data
@@ -94,14 +91,10 @@ dpi_instances = d['demographicprofiles']
 The `context_filter` function is useful for filtering by context and group.
 
 ```
-dpi_instances = context_filter(dpi_instances, args.context, args.pop_filter)
+dpi_instances = context_filter(dpi_instances, context, geofilter)
 ```
 
 Other than that, the Python built-in functions [`filter`](https://docs.python.org/3/library/functions.html#filter) and [`sorted`](https://docs.python.org/3/library/functions.html#sorted) can be used for determine what data is to be displayed.
-
-##### Displaying the data
-
-geodata currently uses print helper functions (like `ev_print_line`) for display rows of data while iterating through lists of data instances.
 
 ### Database.py
 
@@ -348,3 +341,25 @@ In `Database.py`, add the table ID and line number to `self.line_numbers_dict`, 
 Look near line 581 in `Database.py`. Add the data identifier (format: SEQNUM_LINENUM, for example `B01003_1` to the `rows.append` statement. See [Database.py](#databasepy).
 
 Determine what key you would like to use for the data, then add it to the data dictionaries in `DemographicProfile.py`. If you'd like the data to appear in a `DemographicProfile`, add the relevant print statement to the bottom of that file. If you'd like that new comp to be involved in `GeoVector`, add the data in that file as well. See [DemographicProfile.py](#demographicprofilepy) and [GeoVector.py](#geovectorpy).
+
+## Displaying the data
+
+cli.py and gui.py import the class Engine from [engine.py](#enginepy), then display data for the command-line interface (CLI) and the graphical user interface (GUI), respectively.
+
+### cli.py
+
+Arguments are parsed using the [argparse](https://docs.python.org/3/library/argparse.html) library. There is a [bug](https://stackoverflow.com/questions/48648036/python-argparse-args-has-no-attribute-func) in argparse when too few arguments are passed; therefore the `args.func(args)` line is within a `try`/`except` clause.
+
+Methods in cli.py are similar to those in engine.py, and Engine is imported in `__init__`. The general algorithm for data display for a command is:
+
+* Use engine.py to obtain filtered data. `args` are passed directly to engine.py methods with `**vars(args)`. Because `args` contains a `func` keyword argument, most methods within engine.py specify a `**kwargs` parameter to absorb any extra keyword arguments. For example, extreme values are obtained with
+
+  ```
+  evs = self.engine.extreme_values(**vars(args), lowest=lowest)
+  ```
+
+* Print the data, often using helper methods to DRY out code.
+
+### gui.py
+
+The GUI library used is [tkinter](https://docs.python.org/3/library/tkinter.html). Like in cli.py, Engine is imported in `__init__`. Data is obtained from comboboxes using the get() method, then decoded using a fetched [DemographicProfile](Commands#demographicprofiles) to match the label for each [comp](Argument-types#comps--components-compounds-and-their-categories). Methods exist for viewing DemographicProfile, [extreme values](Commands#highest-and-lowest-values), and [GeoVectors](Commands#geovectors). Where appropriate, buttons within the GUI also allow the user to more conveniently these three types of data, each of which are displayed in their own windows.
