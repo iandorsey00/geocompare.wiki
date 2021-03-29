@@ -1,7 +1,5 @@
 ## Program structure
 
-*As of 2021-03-20, this documentation is slightly out of date, but still mostly accurate. With the introduction of a GUI, all command-line interface-specific code was moved to `cli.py`. Also, `__main__.py` was renamed `engine.py`, and that file is now used by `gui.py` and `cli.py` to obtain data for their specific purposes.*
-
 ```
 geodata
 |-- engine.py
