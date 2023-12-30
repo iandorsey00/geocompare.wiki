@@ -93,7 +93,7 @@ This program doesn't include the required data files because they are too large.
 
 8. Now, execute
 
-        $ python geodata/cli.py createdb /path/to/data/dir
+        $ python geodata/cli.py createdb /path/to/data/dir/
 
     This will generate geodata's data products. On my system, generating the
     database and the data products takes about one minute.
