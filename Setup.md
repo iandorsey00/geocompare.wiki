@@ -80,7 +80,7 @@ This program doesn't include the required data files because they are too large.
     * `bin/2019_Gaz_state_national.txt`
 
     Though one of the goals of geodata is to rely on unmodified data files, the U.S.
-    Census Bureau currently does not have geographic information file for
+    Census Bureau currently does not have a geographic information file for
     states. This being the case, I have no choice but to ship a custom gazetteer
     file with geodata.
 
