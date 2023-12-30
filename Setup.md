@@ -59,7 +59,7 @@ This program doesn't include the required data files because they are too large.
 
 5. Download the following 2019 gazetteer files:
 
-    * [ZCTAs](https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2019_Gazetteer/2019_Gaz_place_national.zip)
+    * [ZCTAs](https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2019_Gazetteer/2019_Gaz_zcta_national.zip)
     (<1.0 MB)
     * [Places](https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2019_Gazetteer/2019_Gaz_place_national.zip)
     (1.0 MB)
