@@ -35,10 +35,10 @@ This program doesn't include the required data files because they are too large.
    $ mkdir bin
    ```
 
-3. Download the 2018 ACS summary file for all summary levels except tracts and block
+3. Download the 2020 ACS summary file for all summary levels except tracts and block
    groups*, available
-   [here from the U.S. Census Bureau](https://www2.census.gov/programs-surveys/acs/summary_file/2018/data/5_year_entire_sf/All_Geographies_Not_Tracts_Block_Groups.zip)
-   (6.5 GB). After extracting all folders and subfolders, move all
+   [here from the U.S. Census Bureau](https://www2.census.gov/programs-surveys/acs/summary_file/2020/data/5_year_entire_sf/All_Geographies_Not_Tracts_Block_Groups.zip)
+   (6.6 GB). After extracting all folders and subfolders, move all
    the files from the subfolders to your data directory. If you are using Linux,
    `cd` into the unzipped `All_Geographies_Not_Tracts_Block_Groups` directory
    and execute:
@@ -57,17 +57,17 @@ This program doesn't include the required data files because they are too large.
    [here from the U.S. Census Bureau](https://www2.census.gov/programs-surveys/acs/summary_file/2018/documentation/user_tools/ACS_5yr_Seq_Table_Number_Lookup.csv)
    (1.6 MB). Place it in your data directory. This contains table metadata.
 
-5. Download the following 2019 gazetteer files:
+5. Download the following 2023 gazetteer files:
 
-    * [ZCTAs](https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2019_Gazetteer/2019_Gaz_zcta_national.zip)
-    (<1.0 MB)
-    * [Places](https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2019_Gazetteer/2019_Gaz_place_national.zip)
+    * [ZCTAs](https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2023_Gazetteer/2023_Gaz_zcta_national.zip)
     (1.0 MB)
-    * [Counties](https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2019_Gazetteer/2019_Gaz_counties_national.zip)
+    * [Places](https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2023_Gazetteer/2023_Gaz_place_national.zip)
+    (1.2 MB)
+    * [Counties](https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2023_Gazetteer/2023_Gaz_counties_national.zip)
     (<1.0 MB)
-    * [Core-based statistical areas](https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2019_Gazetteer/2019_Gaz_cbsa_national.zip)
+    * [Core-based statistical areas](https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2023_Gazetteer/2023_Gaz_cbsa_national.zip)
     (<1.0 MB)
-    * [Urban areas](https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2019_Gazetteer/2019_Gaz_ua_national.zip)
+    * [Urban areas](https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2023_Gazetteer/2023_Gaz_ua_national.zip)
     (<1.0 MB)
     
     ZCTAs stand for "Zip Code Tabulation Areas."
