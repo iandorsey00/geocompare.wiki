@@ -2,9 +2,9 @@ Please contact me if you are having difficulties setting up geodata.
 
 ## Supported platforms
 
-* macOS
-* This program should run on Windows.
-* This program should run on Windows Subsystem for Linux and Linux within minimal modifications, if any. Before the GUI was developed, this program was developed on Windows Subsystem for Linux.
+* Effective 2024, macOS is the primary supported platform.
+* Prior to 2024, this program was developed on Windows. For this reason, it should run on Windows.
+* This program should also run on Windows Subsystem for Linux and Linux within minimal modifications, if any. Before the GUI was developed, this program was developed on Windows Subsystem for Linux.
 
 ## Dependencies
 
