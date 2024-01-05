@@ -54,7 +54,7 @@ This program doesn't include the required data files because they are too large.
    tested it with the 2018 ACS files and 2019 gazetteer files.
 
 4. Download the ACS 5-year sequence table number lookup file, available
-   [here from the U.S. Census Bureau](https://www2.census.gov/programs-surveys/acs/summary_file/2018/documentation/user_tools/ACS_5yr_Seq_Table_Number_Lookup.csv)
+   [here from the U.S. Census Bureau](https://www2.census.gov/programs-surveys/acs/summary_file/2020/documentation/user_tools/ACS_5yr_Seq_Table_Number_Lookup.txt)
    (1.6 MB). Place it in your data directory. This contains table metadata.
 
 5. Download the following 2023 gazetteer files:
