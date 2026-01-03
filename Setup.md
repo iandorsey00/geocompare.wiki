@@ -51,7 +51,12 @@ This program doesn't include the required data files because they are too large.
    ```
 
    Move all these extracted files to your data directory. These
-   files are geodata's primary source for data.
+   files are geodata's primary source for data. You could execute:
+
+   ```
+   rm ./*.zip
+   mv ./* /path/to/your/data/dir/
+   ```
 
    *geodata may work for ACS summary files for other years, but I have only
    tested it with the 2018 ACS files and 2019 gazetteer files.
@@ -76,7 +81,7 @@ This program doesn't include the required data files because they are too large.
     ZCTAs stand for "Zip Code Tabulation Areas."
 
     These files contains geographic data, such as land area and geographic
-    coordinates. Extract it and place it in your data directory.
+    coordinates. Extract them and place them in your data directory.
 
 6. Place the following *custom* gazetteer files in your data directory:
 
