@@ -94,10 +94,10 @@ This program doesn't include the required data files because they are too large.
 
 7. This project depends on [pandas](https://pandas.pydata.org/),
    and [rapidfuzz](https://github.com/rhasspy/rapidfuzz). rapidfuzz also depends
-   on [pybind](https://github.com/pybind/pybind11). Install these first. One
+   on [pybind11](https://github.com/pybind/pybind11). Install these first. One
    way to do so is by executing:
 
-        $ pip3 install pandas rapidfuzz pybind
+        $ pip3 install pandas rapidfuzz pybind11 goopy
 
 8. Now, execute
 
