@@ -39,17 +39,19 @@ This program doesn't include the required data files because they are too large.
 3. Download the 2020 ACS summary file for all summary levels except tracts and block
    groups*, available
    [here from the U.S. Census Bureau](https://www2.census.gov/programs-surveys/acs/summary_file/2020/data/5_year_entire_sf/All_Geographies_Not_Tracts_Block_Groups.zip)
-   (6.6 GB). After extracting all folders and subfolders, move all
-   the files from the subfolders to your data directory. If you are using Linux,
-   `cd` into the unzipped `All_Geographies_Not_Tracts_Block_Groups` directory
-   and execute:
+   (7.7 GB). After extracting all subfolders, move all
+   the files from the subfolders to your data directory. If you are using Linux or macOS,
+   you can extract all subfolders by `cd`ing into into the extracted downloaded folder and
+   executing:
 
    ```
-   find . -mindepth 2 -maxdepth 2 -type f -print -exec cp {} /path/to/your/data-dir/ \;
+   for f in ./*.zip; do
+      unzip "$f" -d .
+   done
    ```
 
-   All files from all subfolders should now be in your data directory. These
-   filesare geodata's primary source for data.
+   Move all these extracted files to your data directory. These
+   files are geodata's primary source for data.
 
    *geodata may work for ACS summary files for other years, but I have only
    tested it with the 2018 ACS files and 2019 gazetteer files.
