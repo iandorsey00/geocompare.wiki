@@ -97,7 +97,7 @@ This program doesn't include the required data files because they are too large.
    on [pybind11](https://github.com/pybind/pybind11). Install these first. One
    way to do so is by executing:
 
-        $ pip3 install pandas rapidfuzz pybind11 goopy
+        $ pip3 install pandas rapidfuzz pybind11 geopy
 
 8. Now, execute
 
