@@ -1,4 +1,4 @@
-Welcome to the geodata Wiki! This Wiki is the new home for geodata documentation.
+Welcome to the geodata Wiki! geodata documentation is located here.
 
 ![geodata screenshot](https://raw.githubusercontent.com/iandorsey00/geodata/master/doc/img/geodata-screenshot.png "geodata screenshot")
 
