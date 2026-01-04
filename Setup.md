@@ -9,9 +9,8 @@ Please contact me if you are having difficulties setting up geodata.
 ## Dependencies
 
 * [pandas](https://pandas.pydata.org/)
-* [rapidfuzz](https://github.com/rhasspy/rapidfuzz)
-
-The latter is mostly used for search through display labels (place names).
+* [geopy](https://geopy.readthedocs.io/en/stable/)
+* [rapidfuzz](https://github.com/rhasspy/rapidfuzz) - Mostly used for search through display labels (place names).
 
 ## Procedure
 
