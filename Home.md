@@ -6,7 +6,7 @@ Welcome to the geodata Wiki! This Wiki is the new home for geodata documentation
 
 geodata is a program that allows users to easily view and organized and processed demographic data without the need to modify any data files.
 
-Currently, this project supports places and counties in the United States.
+This project supports places and counties in the United States.
 
 ## Sections
 
