@@ -81,7 +81,8 @@ This program doesn't include the required data files because they are too large.
     ZCTAs stand for "Zip Code Tabulation Areas."
 
     These files contains geographic data, such as land area and geographic
-    coordinates. Extract them and place them in your data directory.
+    coordinates. Extract them and place them in your data directory. Some
+    files may need to be converted to UTF-8.
 
 6. Place the following *custom* gazetteer files in your data directory:
 
@@ -93,11 +94,12 @@ This program doesn't include the required data files because they are too large.
     file with geodata.
 
 7. This project depends on [pandas](https://pandas.pydata.org/),
-   and [rapidfuzz](https://github.com/rhasspy/rapidfuzz). rapidfuzz also depends
+   [rapidfuzz](https://github.com/rhasspy/rapidfuzz), and
+   [geopy](https://geopy.readthedocs.io/en/stable/). rapidfuzz also depends
    on [pybind11](https://github.com/pybind/pybind11). Install these first. One
    way to do so is by executing:
 
-        $ pip3 install pandas rapidfuzz pybind11 geopy
+        $ pip3 install pandas rapidfuzz geopy pybind11
 
 8. Now, execute
 
