@@ -58,8 +58,8 @@ This program doesn't include the required data files because they are too large.
    mv ./* /path/to/your/data/dir/
    ```
 
-   *geodata may work for ACS summary files for other years, but I have only
-   tested it with the 2018 ACS files and 2019 gazetteer files.
+   *geodata may work for ACS summary files for other years. I have most
+   recently tested it with the 2020 ACS files and 2023 gazetteer files.
 
 4. Download the ACS 5-year sequence table number lookup file, available
    [here from the U.S. Census Bureau](https://www2.census.gov/programs-surveys/acs/summary_file/2020/documentation/user_tools/ACS_5yr_Seq_Table_Number_Lookup.txt)
