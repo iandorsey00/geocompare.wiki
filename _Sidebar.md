@@ -1,5 +1,5 @@
 * [[Home]]
-* [[Goals]] of geodata
+* [[Goals]]
 * [[Setup]]
 * [[Tutorial]]
 * [[Argument types]]

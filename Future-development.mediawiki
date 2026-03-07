@@ -1,4 +1,7 @@
 == Next steps for development ==
 
-* JSON serialization for <code>DemographicProfile</code> objects
-* Addition of more features to the GUI
+* Continue improving GUI controls for context/filter selection.
+* Expand technical documentation with module-level deep dives.
+* Add reproducible benchmark guidance for large data builds and heavy queries.
+* Improve user-facing diagnostics for missing or mismatched source files.
+* Add more examples for `resolve` and CSV/JSON workflows.

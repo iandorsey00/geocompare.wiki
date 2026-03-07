@@ -1,6 +1,6 @@
 Note: Words in _italics_ appear as entries elsewhere in the glossary.
 
-**Category** – A group of _comps_ that can be used as shorthand to specify multiple _comps_ for the `geodata tocsv` command. See [[Commands#csv-files-tocsv]].
+**Category** – A group of _comps_ that can be used as shorthand to specify multiple _comps_ for the `geocompare export rows` command. See [[Commands]].
 
 **Comp** – Refers to _component_ (sense 1) and _compound_. See [[Argument-types#comps--components-compounds-and-their-categories]].
 
@@ -17,7 +17,7 @@ Note: Words in _italics_ appear as entries elsewhere in the glossary.
 
 **Data interface** – Classes that allow geodata to interact with Census data, located in the `datainterface` subpackage. The two current data interfaces are _`DemographicProfile`_ and _`GeoVector`_.
 
-**`DemographicProfile`** – The primary class used in geodata for representing geographies and storing demographic information. See [Technical documentation#DemographicProfile.py](Technical-documentation#demographicprofilepy)
+**`DemographicProfile`** – The primary class used in GeoCompare for representing geographies and storing demographic information. See [Technical documentation#DemographicProfile.py](Technical-documentation#demographicprofilepy)
 
 **Display label** – The name of the geography and the label the U.S. Census Bureau to describe a particular _GEOID_. For example, "Seattle city, Washington".
 
@@ -29,7 +29,7 @@ Note: Words in _italics_ appear as entries elsewhere in the glossary.
 
 * **Long geographic identifier** – The entire geographic identifier.
 
-**Geography files** – Files that provide Census metadata about geographies, include the geo ID and `LOGRECNO`. File name format: `g20185[st].csv`. Example: `g20185al.csv`. There are also `.txt` version, but geodata currently only uses the CSV files.
+**Geography files** – Files that provide Census metadata about geographies, include the geo ID and `LOGRECNO`. File name format: `g20185[st].csv`. Example: `g20185al.csv`. There are also `.txt` version, but GeoCompare currently only uses the CSV files.
 
 **GEOID**, **geo ID** – See _geographic identifier_.
 
@@ -51,7 +51,7 @@ Note: Words in _italics_ appear as entries elsewhere in the glossary.
 
 * **Summary level code** – A three digit code representing a summary level.
 
-Currently, geodata supports the following summary level codes.
+Currently, GeoCompare supports the following summary level codes.
 
 | Summary level code | Description |
 |---------------|-------------|

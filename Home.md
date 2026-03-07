@@ -1,16 +1,27 @@
-Welcome to the geodata Wiki! geodata documentation is located here.
+Welcome to the GeoCompare wiki.
 
-![geodata screenshot](https://raw.githubusercontent.com/iandorsey00/geodata/master/doc/img/geodata-screenshot.png "geodata screenshot")
+![GeoCompare screenshot](https://raw.githubusercontent.com/iandorsey00/geodata/master/doc/img/geodata-screenshot.png "GeoCompare screenshot")
 
-## What is geodata?
+## What is GeoCompare?
 
-geodata is a program that allows users to easily view and organized and processed demographic data without the need to modify any data files.
+GeoCompare (formerly geodata) is a local-first tool for exploring U.S. demographic and geographic data.
 
-This project supports places and counties in the United States.
+## Documentation assumptions
+
+This wiki is aligned with the current `main` branch as of **March 7, 2026**.
+
+## Quick start
+
+```bash
+python3 -m pip install -e .
+geocompare build /path/to/data
+geocompare query search "san francisco"
+geocompare query profile "San Francisco city, California"
+```
 
 ## Sections
 
-* [[Goals]] of geodata
+* [[Goals]]
 * [[Setup]]
 * [[Tutorial]]
 * [[Argument types]]
