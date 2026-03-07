@@ -15,28 +15,49 @@ If setup fails at any step, open an issue with the command you ran and the full 
 ## Install GeoCompare
 
 ```bash
-git clone https://github.com/iandorsey00/geodata.git
-cd geodata
+git clone https://github.com/iandorsey00/geocompare.git
+cd geocompare
 python3 -m pip install -e .
 ```
 
 ## Prepare source data
 
-GeoCompare does not bundle Census files. Download and place required files in one data directory.
+GeoCompare does not bundle Census files. The recommended workflow is to fetch the latest compatible ACS + gazetteer files automatically:
 
-1. Download ACS 2020 5-year data (all geographies except tracts/block groups):
-   - [All_Geographies_Not_Tracts_Block_Groups.zip](https://www2.census.gov/programs-surveys/acs/summary_file/2020/data/5_year_entire_sf/All_Geographies_Not_Tracts_Block_Groups.zip)
-2. Extract nested zip files and flatten into your data directory.
-3. Download table lookup metadata:
-   - [ACS_5yr_Seq_Table_Number_Lookup.txt](https://www2.census.gov/programs-surveys/acs/summary_file/2020/documentation/user_tools/ACS_5yr_Seq_Table_Number_Lookup.txt)
-4. Download and extract 2023 gazetteer files into the same data directory:
-   - [ZCTA](https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2023_Gazetteer/2023_Gaz_zcta_national.zip)
-   - [Places](https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2023_Gazetteer/2023_Gaz_place_national.zip)
-   - [Counties](https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2023_Gazetteer/2023_Gaz_counties_national.zip)
-   - [CBSA](https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2023_Gazetteer/2023_Gaz_cbsa_national.zip)
-   - [Urban Areas](https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2023_Gazetteer/2023_Gaz_ua_national.zip)
-5. Keep the custom state gazetteer shipped in this repo available:
-   - `data/2019_Gaz_state_national.txt`
+```bash
+python3 scripts/fetch_latest_acs.py --out-dir /path/to/data
+```
+
+Optional refresh modes:
+
+```bash
+# Archive currently managed files before refetching
+python3 scripts/fetch_latest_acs.py --out-dir /path/to/data --archive-existing
+
+# Delete currently managed ACS/gazetteer files before refetching
+python3 scripts/fetch_latest_acs.py --out-dir /path/to/data --clean
+```
+
+Manual download still works if you prefer managing files yourself. Put ACS files, geography files, the table lookup file, and gazetteer extracts in one directory.
+
+## Build year detection
+
+`geocompare build` auto-detects:
+
+- latest ACS year from `g<YEAR>5*.csv` or `g<YEAR>5*.txt`
+- latest gazetteer year from `<YEAR>_Gaz_place_national.txt`
+
+The state gazetteer file is resolved with backward compatibility (`<YEAR>_Gaz_state_national.txt`, then fallback candidates).
+
+## Optional overlays
+
+You can enrich profiles with local overlays by placing files in your data directory:
+
+- `overlays/crime_data.csv` or `crime_data.csv`
+- `overlays/project_data.csv` or `project_data.csv`
+- `overlays/social_alignment.csv`
+
+Overlay files should include a `GEOID` column plus numeric metric columns.
 
 ## Build data products
 
@@ -58,12 +79,14 @@ geocompare query profile "San Francisco city, California"
 - `command not found: geocompare`:
   - Re-run `python3 -m pip install -e .` from the repo root.
 - Build fails with missing files:
-  - Confirm ACS files, lookup file, and gazetteer extracts are all in one directory.
+  - Confirm ACS files, lookup file, and gazetteer extracts are present in the build directory.
+- Fetch script exits early with rate-limit messaging:
+  - Retry later or reduce retries with `--max-attempts`.
 - `Sorry, there is no geography with that name.`:
   - Use `geocompare query search "<name>"` first, then copy the exact display label.
 - Slow first run:
   - Normal during `build`; query performance is much faster after products are created.
 
-## Tested data combination
+## Data versions
 
-Most recently tested with ACS 2020 5-year summary files and 2023 gazetteer files (as of March 7, 2026).
+GeoCompare is no longer pinned to one static ACS/gazetteer year in docs. Build uses the newest compatible files found in your input directory.

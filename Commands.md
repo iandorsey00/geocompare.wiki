@@ -3,7 +3,7 @@
 ## Command structure
 
 ```bash
-geocompare [--log-level LEVEL] <command> [subcommand] [options]
+geocompare [--log-level LEVEL] [--version] <command> [subcommand] [options]
 ```
 
 Top-level commands:
@@ -20,6 +20,11 @@ Top-level commands:
 geocompare build /path/to/data
 ```
 
+Notes:
+
+- `build` auto-detects the latest ACS and gazetteer years present in the data directory.
+- If overlay CSV files are present (`crime_data.csv`, `project_data.csv`, `social_alignment.csv`), metrics are attached to profiles during build.
+
 ## Query
 
 ### Search
@@ -33,6 +38,7 @@ geocompare query search "san" --format json
 
 ```bash
 geocompare query profile "San Francisco city, California"
+geocompare query profile "San Francisco city, California" --profile-view compact
 ```
 
 ### Similar (`GeoVector` distance)
@@ -84,6 +90,7 @@ geocompare export rows "population :race" -c cb+
 
 ```bash
 geocompare export profile "New York city, New York"
+geocompare export profile "New York city, New York" --profile-view compact
 ```
 
 ## Output formats

@@ -4,11 +4,11 @@ This page documents the **current architecture** at a high level.
 
 For code-level details, see:
 
-- `geodata/interfaces`
-- `geodata/services`
-- `geodata/engine.py`
-- `geodata/repository`
-- `geodata/database`
+- `geocompare/interfaces`
+- `geocompare/services`
+- `geocompare/engine.py`
+- `geocompare/repository`
+- `geocompare/database`
 - `doc/architecture.md`
 
 ## Runtime layers
@@ -39,7 +39,7 @@ For code-level details, see:
 
 ## CLI and command dispatch
 
-- Entry point: `geodata.interfaces.cli:main`
+- Entry point: `geocompare.interfaces.cli:main`
 - Program name: `geocompare`
 - CLI uses argparse subcommands and routes to `QueryService` methods.
 
@@ -51,6 +51,12 @@ For code-level details, see:
 2. Constructs normalized internal data products.
 3. Writes/updates SQLite data products.
 4. Makes query/export commands available.
+
+Current build behavior:
+
+- Auto-detects latest ACS year from `g<YEAR>5*.csv` or `g<YEAR>5*.txt`.
+- Auto-detects latest gazetteer year from `<YEAR>_Gaz_place_national.txt`.
+- Applies optional local overlays (`crime_data.csv`, `project_data.csv`, `social_alignment.csv`) when present.
 
 ## Query model (high-level)
 

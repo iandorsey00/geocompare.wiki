@@ -15,13 +15,13 @@ Note: Words in _italics_ appear as entries elsewhere in the glossary.
 
 **Data files** – Data files that provide demographic data about geographies. File name format: `e20185[st][seq_num]000.txt`. Example: `e20185ak0001000.txt`.
 
-**Data interface** – Classes that allow geodata to interact with Census data, located in the `datainterface` subpackage. The two current data interfaces are _`DemographicProfile`_ and _`GeoVector`_.
+**Data interface** – Classes that allow GeoCompare to interact with Census data, located in the `geocompare/datainterface` package. The two current data interfaces are _`DemographicProfile`_ and _`GeoVector`_.
 
 **`DemographicProfile`** – The primary class used in GeoCompare for representing geographies and storing demographic information. See [Technical documentation#DemographicProfile.py](Technical-documentation#demographicprofilepy)
 
 **Display label** – The name of the geography and the label the U.S. Census Bureau to describe a particular _GEOID_. For example, "Seattle city, Washington".
 
-**Gazetteer files** – Files that provide geographic information about geographies. Currently, they begin with `2019_Gaz`.
+**Gazetteer files** – Files that provide geographic information about geographies. Current build logic detects the latest available `<YEAR>_Gaz_*_national.txt` files in your data directory.
 
 **Geographic identifier** – An identifier inside _geography files_ that uniquely identify a geography. See the U.S. Census Bureau's [article](https://www.census.gov/programs-surveys/geography/guidance/geo-identifiers.html) on the matter.
 
@@ -29,7 +29,7 @@ Note: Words in _italics_ appear as entries elsewhere in the glossary.
 
 * **Long geographic identifier** – The entire geographic identifier.
 
-**Geography files** – Files that provide Census metadata about geographies, include the geo ID and `LOGRECNO`. File name format: `g20185[st].csv`. Example: `g20185al.csv`. There are also `.txt` version, but GeoCompare currently only uses the CSV files.
+**Geography files** – Files that provide Census metadata about geographies, include the geo ID and `LOGRECNO`. File name format: `g<YEAR>5[st].csv` (for example, `g20245al.csv`). GeoCompare also supports `.txt` geography files.
 
 **GEOID**, **geo ID** – See _geographic identifier_.
 

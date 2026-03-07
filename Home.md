@@ -1,10 +1,10 @@
 Welcome to the GeoCompare wiki.
 
-![GeoCompare screenshot](https://raw.githubusercontent.com/iandorsey00/geodata/master/doc/img/geodata-screenshot.png "GeoCompare screenshot")
+![GeoCompare screenshot](https://raw.githubusercontent.com/iandorsey00/geocompare/master/doc/img/geodata-screenshot.png "GeoCompare screenshot")
 
 ## What is GeoCompare?
 
-GeoCompare (formerly geodata) is a local-first tool for exploring U.S. demographic and geographic data.
+GeoCompare is a local-first tool for exploring U.S. demographic and geographic data.
 
 ## Documentation assumptions
 
@@ -14,6 +14,7 @@ This wiki is aligned with the current `main` branch as of **March 7, 2026**.
 
 ```bash
 python3 -m pip install -e .
+python3 scripts/fetch_latest_acs.py --out-dir /path/to/data
 geocompare build /path/to/data
 geocompare query search "san francisco"
 geocompare query profile "San Francisco city, California"
