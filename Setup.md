@@ -55,7 +55,7 @@ You can enrich profiles with local overlays by placing files in your data direct
 
 - `overlays/crime_data.csv`
 - `overlays/voter_data.csv`
-- `overlays/project_data.csv`
+- `overlays/project_data.csv` (canonical filename for general custom metrics)
 
 Overlay files should include a `GEOID` column plus numeric metric columns.
 

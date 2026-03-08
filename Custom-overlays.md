@@ -20,6 +20,8 @@ Supported filenames:
 - `voter_data.csv`
 - `project_data.csv`
 
+Note: `project_data.csv` is just the current canonical filename for general custom metrics. It is not tied to any specific project.
+
 You can also generate canonical crime/voter overlays from raw sources:
 
 ```bash
@@ -77,7 +79,8 @@ Auto-derived identifiers (if not provided and registered voters exists):
 
 ### General custom overlay identifiers
 
-Input keys from `project_data.csv` are normalized and exposed as `project_*`.
+Input keys from `project_data.csv` are normalized and exposed as `project_*` data identifiers.
+Treat `project_*` as generic custom metric identifiers.
 
 Example:
 

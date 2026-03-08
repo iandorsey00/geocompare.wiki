@@ -56,7 +56,7 @@ Current build behavior:
 
 - Auto-detects latest ACS year from `g<YEAR>5*.csv` or `g<YEAR>5*.txt`.
 - Auto-detects latest gazetteer year from `<YEAR>_Gaz_place_national.txt`.
-- Applies optional local overlays (`crime_data.csv`, `voter_data.csv`, `project_data.csv`) when present.
+- Applies optional local overlays (`crime_data.csv`, `voter_data.csv`, `project_data.csv`) when present; `project_data.csv` is the canonical generic-custom overlay file.
 
 ## Query model (high-level)
 
