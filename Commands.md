@@ -22,7 +22,8 @@ geocompare build /path/to/data
 Notes:
 
 - `build` auto-detects the latest ACS and gazetteer years present in the data directory.
-- If overlay CSV files are present (`crime_data.csv`, `project_data.csv`, `social_alignment.csv`), metrics are attached to profiles during build.
+- If overlay CSV files are present (`crime_data.csv`, `voter_data.csv`, `project_data.csv`), metrics are attached to profiles during build.
+- Overlay metric names become queryable data identifiers (see [[Custom overlays]]).
 
 ## Query
 

@@ -53,11 +53,13 @@ The state gazetteer file is resolved with backward compatibility (`<YEAR>_Gaz_st
 
 You can enrich profiles with local overlays by placing files in your data directory:
 
-- `overlays/crime_data.csv` or `crime_data.csv`
-- `overlays/project_data.csv` or `project_data.csv`
-- `overlays/social_alignment.csv`
+- `overlays/crime_data.csv`
+- `overlays/voter_data.csv`
+- `overlays/project_data.csv`
 
 Overlay files should include a `GEOID` column plus numeric metric columns.
+
+For exact data identifier names, derivations, and manifest guidance, see [[Custom overlays]].
 
 ## Build data products
 

@@ -24,6 +24,7 @@ geocompare query profile "San Francisco city, California"
 
 * [[Goals]]
 * [[Setup]]
+* [[Custom overlays]]
 * [[Tutorial]]
 * [[Argument types]]
 * [[Commands]]

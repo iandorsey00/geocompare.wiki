@@ -1,6 +1,7 @@
 * [[Home]]
 * [[Goals]]
 * [[Setup]]
+* [[Custom overlays]]
 * [[Tutorial]]
 * [[Argument types]]
 * [[Commands]]
