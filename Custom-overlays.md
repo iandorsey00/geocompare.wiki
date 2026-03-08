@@ -1,4 +1,4 @@
-Use this page when adding private/custom metrics to GeoCompare profiles.
+Use this page when adding custom metrics to GeoCompare profiles.
 
 ## Important: Manifest behavior
 
@@ -75,7 +75,7 @@ Auto-derived identifiers (if not provided and registered voters exists):
 - `republican_voters_pct`
 - `other_voters_pct`
 
-### Project/custom overlay identifiers
+### General custom overlay identifiers
 
 Input keys from `project_data.csv` are normalized and exposed as `project_*`.
 
@@ -135,8 +135,8 @@ This is a suggested structure for your own workflow automation:
   "data_dir": "/path/to/data",
   "overlays": [
     {
-      "name": "project",
-      "source": "/path/to/project_metrics.csv",
+      "name": "custom_metrics",
+      "source": "/path/to/custom_metrics.csv",
       "destination": "overlays/project_data.csv",
       "geoid_column": "GEOID",
       "metrics": [
