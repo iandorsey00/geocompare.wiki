@@ -14,7 +14,7 @@ This tutorial walks through a practical workflow:
 
 Run:
 
- $ geocompare query top median_rooms -c states+
+ $ geocompare query top median_rooms -s states+
 
 This returns states ranked by median rooms.
 
@@ -22,15 +22,15 @@ This returns states ranked by median rooms.
 
 To focus on Utah counties:
 
- $ geocompare query top median_rooms -c counties+ut
+ $ geocompare query top median_rooms -s counties+ut
 
 To search all U.S. counties:
 
- $ geocompare query top median_rooms -c counties+
+ $ geocompare query top median_rooms -s counties+
 
 To filter for larger populations:
 
- $ geocompare query top median_rooms -c counties+ -f population:gteq:1000000
+ $ geocompare query top median_rooms -s counties+ -w population>=1000000
 
 == 3) Inspect one geography ==
 
@@ -52,5 +52,5 @@ Then copy an exact display label from the results and reuse it in `query profile
 
 == Next steps ==
 
-* See [[Argument types]] for `context` and `filter` syntax.
+* See [[Argument types]] for `scope` and `where` syntax.
 * See [[Commands]] for full command coverage and output formats.

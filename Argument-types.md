@@ -71,11 +71,17 @@ If unsure, run `geocompare query search "name"` first.
 Used by:
 
 ```bash
--c CONTEXT
---context CONTEXT
+-s SCOPE
+--scope SCOPE
+--universe UNIVERSE [--in-state ST|--in-county COUNTY_KEY|--in-zcta ZCTA]
 ```
 
-Supported forms:
+`context` (scope) can be provided either as:
+
+- a compact scope string (`--scope`)
+- explicit scope options (`--universe` with one optional `--in-*` group selector)
+
+Compact scope forms:
 
 - `universe+`
 - `universe+group`
@@ -94,40 +100,44 @@ Examples:
 
 - `states+`
 - `counties+ut`
-- `p+md:montgomery`
-- `zctas+9`
-- `ca`
-- `ca:losangeles`
+- `places+ca`
+- `zctas+94103`
+- `ny`
+- `06075:county`
+
+Equivalent explicit scope examples:
+
+- `--universe places --in-state ca`
+- `--universe counties --in-county 06075:county`
+- `--universe zctas --in-zcta 94103`
 
 ## `filter`
 
 Used by:
 
 ```bash
--f FILTER
---geofilter FILTER
---filter FILTER
+-w WHERE
+--where WHERE
 ```
 
 Syntax:
 
 ```text
-comp:operator:value[:data_type][+comp:operator:value[:data_type]...]
+comp>=value[:data_type][,comp<value[:data_type]...]
 ```
 
 Operators:
 
-- `gt`
-- `gteq`
-- `eq`
-- `lteq`
-- `lt`
+- Symbol form: `>`, `>=`, `=`, `<=`, `<`
+- Word form: `gt`, `gteq`, `eq`, `lteq`, `lt`
+
+Multiple criteria can be joined with `,` or `+`.
 
 Examples:
 
 ```bash
-geocompare query top median_rooms -f population:gteq:100000+median_rent:lteq:1000 -c p+
-geocompare query top population -f graduate_degree_or_higher:gteq:150000:c -c p+
+geocompare query top median_rooms -w population>=100000,median_rent<=1000 -s places+
+geocompare query top population -w graduate_degree_or_higher>=150000:c -s places+
 ```
 
 ## `n`

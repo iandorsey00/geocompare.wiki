@@ -8,11 +8,10 @@ geocompare [--log-level LEVEL] [--version] <command> [subcommand] [options]
 
 Top-level commands:
 
-- `build` (aliases: `createdb`, `ingest`, `c`)
-- `query` (aliases: `view`, `show`, `q`, `v`)
-- `resolve` (aliases: `key`, `id`)
-- `export` (aliases: `tocsv`, `csv`, `e`, `t`)
-- `search` (legacy top-level alias for `query search`)
+- `build`
+- `query`
+- `resolve`
+- `export`
 
 ## Build
 
@@ -44,21 +43,21 @@ geocompare query profile "San Francisco city, California" --profile-view compact
 ### Similar (`GeoVector` distance)
 
 ```bash
-geocompare query similar "Cupertino city, California" -c ny:nassau -n 15
-geocompare query similar-app "Sunnyvale city, California" -c counties+nj
+geocompare query similar "Cupertino city, California" -s places+ny -n 15
+geocompare query similar-app "Sunnyvale city, California" --universe counties --in-state nj
 ```
 
 ### Top / Bottom
 
 ```bash
-geocompare query top per_capita_income -f population:gteq:50000 -c p+
-geocompare query bottom median_year_structure_built -c ny
+geocompare query top per_capita_income -w population>=50000 -s places+
+geocompare query bottom median_year_structure_built -s ny
 ```
 
 ### Nearest (physical distance)
 
 ```bash
-geocompare query nearest "ZCTA5 94104" -c p+ -n 15
+geocompare query nearest "ZCTA5 94104" -s places+ -n 15
 ```
 
 ### Distance between two places
@@ -82,8 +81,8 @@ geocompare resolve "Springfield" --sumlevel 160 --format json
 ### Multiple rows
 
 ```bash
-geocompare export rows "population :income :housing" -c places+ -f population:gteq:100000
-geocompare export rows "population :race" -c cb+
+geocompare export rows "population :income :housing" -s places+ -w population>=100000
+geocompare export rows "population :race" -s cbsas+
 ```
 
 ### Single profile
@@ -107,7 +106,7 @@ Where supported:
 - Invalid display label:
   - Run `geocompare query search "<name>"` and use the exact result.
 - Empty result set:
-  - Relax `-f` filters, broaden `-c` context, or increase `-n`.
+  - Relax `--where` filters, broaden `--scope`, or increase `-n`.
 - Confusing `nearest` vs `similar`:
   - `nearest` uses geographic distance; `similar` uses demographic vector distance.
 
