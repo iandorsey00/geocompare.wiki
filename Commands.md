@@ -23,6 +23,7 @@ Notes:
 
 - `build` auto-detects the latest ACS and gazetteer years present in the data directory.
 - If overlay CSV files are present (`crime_data.csv`, `voter_data.csv`, `project_data.csv`), metrics are attached to profiles during build (`project_data.csv` is the canonical generic-custom file).
+- If overlay manifest metadata is present (`overlays/overlay_manifest.json` or `overlays/manifest.json`), it controls overlay labels, sections, and ordering.
 - Overlay metric names become queryable data identifiers (see [[Custom overlays]]).
 
 ## Query

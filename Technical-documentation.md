@@ -56,7 +56,9 @@ Current build behavior:
 
 - Auto-detects latest ACS year from `g<YEAR>5*.csv` or `g<YEAR>5*.txt`.
 - Auto-detects latest gazetteer year from `<YEAR>_Gaz_place_national.txt`.
+- Loads optional overlay manifest metadata from `overlays/overlay_manifest.json` or `overlays/manifest.json` when present.
 - Applies optional local overlays (`crime_data.csv`, `voter_data.csv`, `project_data.csv`) when present; `project_data.csv` is the canonical generic-custom overlay file.
+- Uses geo-level-aware overlay matching when overlay metadata includes geography-level hints, which prevents cross-level GEOID collisions.
 
 ## Query model (high-level)
 

@@ -2,9 +2,19 @@ Use this page when adding custom metrics to GeoCompare profiles.
 
 ## Important: Manifest behavior
 
-GeoCompare does **not** read a manifest file directly. It discovers overlays by filename under your data directory.
+GeoCompare discovers overlay data files by filename under your data directory, and it also reads optional overlay manifest metadata from your overlay directory.
 
-If you maintain your own manifest for ETL or repeatability, use it as a pipeline input and write canonical CSVs that GeoCompare expects.
+Supported manifest filenames:
+
+- `overlays/overlay_manifest.json`
+- `overlays/manifest.json`
+
+Manifest metadata is optional, but when present it can control:
+
+- metric labels
+- profile section placement
+- display ordering
+- display formatting hints
 
 ## Canonical overlay file locations
 
@@ -31,12 +41,26 @@ python3 scripts/fetch_overlays.py \
   --voter-source /path/or/url/to/voter.csv
 ```
 
+`fetch_overlays.py` merges into existing canonical overlay files when they already exist. This is especially useful for incremental voter imports, such as adding one state at a time without overwriting earlier states.
+
 ## Required columns and value rules
 
 - A `GEOID` column is required (case-insensitive match for header only).
 - Metric columns must be numeric (values are parsed as floats).
 - Blank or non-numeric metric values are skipped.
 - GEOID matching accepts full/short forms (for example `1600000US0667000` and `0667000` can match the same profile).
+- Overlay matching is geo-level aware when a geo-level metric is present, which prevents collisions such as county `01003` matching ZCTA `01003`.
+
+## Geo-level-aware matching
+
+If your custom overlay may contain duplicate short GEOIDs across geography types, include a geo-level metric so GeoCompare can match only the intended summary level.
+
+Common example:
+
+- `social_geo_level_code=50` for counties
+- `social_geo_level_code=860` for ZCTAs
+
+Without a geo-level code, legacy behavior can still match the same short GEOID across multiple levels.
 
 ## Data identifier naming (for queries/exports)
 
@@ -76,6 +100,8 @@ Auto-derived identifiers (if not provided and registered voters exists):
 - `democratic_voters_pct`
 - `republican_voters_pct`
 - `other_voters_pct`
+
+Voter overlays may also be partial. `registered_voters` can be imported on its own without party breakout columns.
 
 ### General custom overlay identifiers
 
@@ -135,18 +161,30 @@ This is a suggested structure for your own workflow automation:
 ```json
 {
   "version": 1,
-  "data_dir": "/path/to/data",
-  "overlays": [
+  "overlay": "custom-overlay",
+  "metrics": [
     {
-      "name": "custom_metrics",
-      "source": "/path/to/custom_metrics.csv",
-      "destination": "overlays/project_data.csv",
-      "geoid_column": "GEOID",
-      "metrics": [
-        { "source_column": "custom_index", "identifier": "project_custom_index", "type": "float" },
-        { "source_column": "access_score", "identifier": "project_access_score", "type": "float" }
-      ]
+      "key": "project_custom_index",
+      "label": "Custom index",
+      "section": "PROJECT DATA",
+      "type": "score",
+      "order": 10
+    },
+    {
+      "key": "project_access_score",
+      "label": "Access score",
+      "section": "PROJECT DATA",
+      "type": "score",
+      "order": 20
     }
   ]
 }
 ```
+
+Manifest field notes:
+
+- `key`: canonical data identifier
+- `label`: display label in profiles and exports
+- `section`: profile section such as `PROJECT DATA`
+- `type`: formatting hint such as `score`, `count`, `integer`, `rate`, `pct`
+- `order`: sort order within the section

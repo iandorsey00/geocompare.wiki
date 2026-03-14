@@ -8,7 +8,7 @@ GeoCompare is a local-first tool for exploring U.S. demographic and geographic d
 
 ## Documentation assumptions
 
-This wiki is aligned with the current `main` branch (`geocompare` version `0.6.2`) as of **March 8, 2026**.
+This wiki is aligned with the current `main` branch (`geocompare` version `0.6.11`) as of **March 14, 2026**.
 
 ## Quick start
 

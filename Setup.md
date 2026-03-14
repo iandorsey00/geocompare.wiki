@@ -59,6 +59,10 @@ You can enrich profiles with local overlays by placing files in your data direct
 
 Overlay files should include a `GEOID` column plus numeric metric columns.
 
+Optional overlay manifest metadata is also supported via `overlays/overlay_manifest.json` or `overlays/manifest.json`.
+
+`python3 scripts/fetch_overlays.py` merges into existing canonical overlay files, so voter overlays can be imported incrementally instead of overwriting earlier rows.
+
 For exact data identifier names, derivations, and manifest guidance, see [[Custom overlays]].
 
 ## Build data products
